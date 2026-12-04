@@ -2,6 +2,10 @@ package com.maplecfo.agent;
 
 import com.maplecfo.agent.llm.ToolCall;
 import com.maplecfo.agent.llm.ToolSchema;
+import com.maplecfo.telemetry.GenAiTracing;
+import io.opentelemetry.api.trace.Span;
+import io.opentelemetry.api.trace.StatusCode;
+import io.opentelemetry.context.Scope;
 
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -29,9 +33,32 @@ public class ToolRegistry {
 
     public ToolResult execute(ToolCall call) {
         FinanceTool t = tools.get(call.name());
-        if (t == null) {
+        if (t == null) { // no tool runs, so there is no execute_tool span
             return ToolResult.error(call.id(), "Unknown tool '" + call.name() + "'. Available: " + tools.keySet());
         }
-        return t.execute(call.id(), call.arguments());
+        Span span = GenAiTracing.tracer().spanBuilder("execute_tool " + t.name())
+                .setAttribute(GenAiTracing.OPERATION_NAME, "execute_tool")
+                .setAttribute(GenAiTracing.TOOL_NAME, t.name())
+                .startSpan();
+        if (span.isRecording()) {
+            span.setAttribute(GenAiTracing.TOOL_CALL_ARGUMENTS, String.valueOf(call.arguments()));
+        }
+        try (Scope ignored = span.makeCurrent()) {
+            ToolResult result = t.execute(call.id(), call.arguments());
+            if (span.isRecording()) {
+                span.setAttribute(GenAiTracing.TOOL_CALL_RESULT, result.toJson());
+            }
+            if (result.success()) {
+                span.setStatus(StatusCode.OK);
+            } else {
+                span.setStatus(StatusCode.ERROR, result.error());
+            }
+            return result;
+        } catch (RuntimeException e) {
+            span.setStatus(StatusCode.ERROR, "The tool failed: " + e.getClass().getSimpleName());
+            throw e;
+        } finally {
+            span.end();
+        }
     }
 }

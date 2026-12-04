@@ -9,6 +9,11 @@ import com.maplecfo.app.AppConfig;
 import com.maplecfo.app.AppContext;
 import com.maplecfo.app.MapleCfoFacade;
 import com.maplecfo.persistence.sqlite.DatabaseManager;
+import com.maplecfo.telemetry.GenAiTracing;
+import io.opentelemetry.api.trace.Span;
+import io.opentelemetry.api.trace.StatusCode;
+import io.opentelemetry.api.trace.Tracer;
+import io.opentelemetry.context.Scope;
 
 import java.io.BufferedReader;
 import java.io.FileOutputStream;
@@ -26,6 +31,7 @@ import java.time.format.DateTimeParseException;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.NoSuchElementException;
+import java.util.function.Function;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -34,8 +40,13 @@ import java.util.regex.Pattern;
  *
  * <p>One process is one Case. It reads one JSON object per line from standard input,
  * {@code {"id": ..., "input": "...", "otlp": {...}}}, and writes exactly one JSON line per input,
- * {@code {"id": same id, "output": "...", "telemetry_export_ok": false}}. Standard output carries only
+ * {@code {"id": same id, "output": "...", "telemetry_export_ok": true|false}}. Standard output carries only
  * these lines; every log and error goes to standard error.
+ *
+ * <p>Each input is traced to the OTLP endpoint in its own {@code "otlp"} object ({@link EvalTrace}): one
+ * {@code invoke_agent} span, with a {@code chat} span for every request to Claude and an {@code execute_tool}
+ * span for every tool run inside it. The spans are flushed before the reply, and {@code telemetry_export_ok}
+ * is true only when the export was confirmed. Without usable OTLP settings the input is still answered, untraced.
  *
  * <p>All inputs of a Case share one {@link MapleCfoFacade}, so conversation memory and pending proposals
  * last for the whole Case. Each Case starts from a fresh copy of the demo database
@@ -51,6 +62,7 @@ public final class EvalSession {
     public static final String MOCK_ENV = "MAPLECFO_EVAL_MOCK";
     public static final LocalDate DEFAULT_TODAY = LocalDate.of(2026, 11, 7);
     public static final ZoneId ZONE = ZoneId.of("America/Toronto");
+    static final String AGENT_NAME = "MapleCFO";
 
     static final int EXIT_OK = 0;
     static final int EXIT_FAILED = 1;
@@ -163,6 +175,12 @@ public final class EvalSession {
 
     /** The protocol loop: one JSON line out for every JSON line in, until end of input. */
     static int run(MapleCfoFacade facade, BufferedReader in, PrintStream out, PrintStream err) {
+        return run(facade, in, out, err, EvalTrace::fromOtlp);
+    }
+
+    /** As above, with the per-input trace built by {@code traces} from the input's "otlp" object (tests). */
+    static int run(MapleCfoFacade facade, BufferedReader in, PrintStream out, PrintStream err,
+                   Function<JsonNode, EvalTrace> traces) {
         int lineNo = 0;
         try {
             String line;
@@ -183,11 +201,27 @@ public final class EvalSession {
                     err.println("eval-session: line " + lineNo + " needs an \"id\" and a text \"input\".");
                     return EXIT_FAILED;
                 }
-                String output = answer(facade, request.get("input").asText());
+                String input = request.get("input").asText();
+                String output;
+                boolean exported = false;
+                EvalTrace trace = openTrace(traces, request.get("otlp"), lineNo, err);
+                try {
+                    output = trace == null ? answer(facade, input) : answerTraced(facade, input, trace.tracer());
+                    if (trace != null) {
+                        exported = trace.delivered();
+                        if (!exported) {
+                            err.println("eval-session: line " + lineNo + ": the trace export was not confirmed.");
+                        }
+                    }
+                } finally {
+                    if (trace != null) {
+                        trace.close();
+                    }
+                }
                 ObjectNode response = JSON.createObjectNode();
                 response.set("id", request.get("id"));
                 response.put("output", output);
-                response.put("telemetry_export_ok", false);
+                response.put("telemetry_export_ok", exported);
                 out.println(JSON.writeValueAsString(response));
                 out.flush();
                 if (out.checkError()) {
@@ -200,6 +234,37 @@ public final class EvalSession {
             err.println("eval-session: the agent failed on line " + lineNo + ": " + e);
             e.printStackTrace(err);
             return EXIT_FAILED;
+        }
+    }
+
+    /** The input's trace, or null (logged) when its OTLP settings are missing or unusable. */
+    private static EvalTrace openTrace(Function<JsonNode, EvalTrace> traces, JsonNode otlp, int lineNo,
+                                       PrintStream err) {
+        try {
+            return traces.apply(otlp);
+        } catch (RuntimeException e) {
+            err.println("eval-session: line " + lineNo + " is answered without a trace: " + e.getMessage());
+            return null;
+        }
+    }
+
+    /**
+     * {@link #answer} inside one {@code invoke_agent} span. The tracer is active for the call, so the model and
+     * tool spans started by the agent become its children.
+     */
+    static String answerTraced(MapleCfoFacade facade, String input, Tracer tracer) {
+        Span span = tracer.spanBuilder("invoke_agent " + AGENT_NAME)
+                .setAttribute(GenAiTracing.OPERATION_NAME, "invoke_agent")
+                .startSpan();
+        try (Scope active = GenAiTracing.activate(tracer); Scope current = span.makeCurrent()) {
+            String output = answer(facade, input);
+            span.setStatus(StatusCode.OK);
+            return output;
+        } catch (RuntimeException e) {
+            span.setStatus(StatusCode.ERROR, e.getClass().getSimpleName());
+            throw e;
+        } finally {
+            span.end();
         }
     }
 
