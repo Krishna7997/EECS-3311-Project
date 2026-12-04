@@ -1,0 +1,175 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "The AI model is unavailable right now: Claude rejected the API key (401). Check LLM_API_KEY in your .env file.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "partial",
+      "reasons": [
+        "trace_model_content_not_recorded"
+      ]
+    }
+  },
+  "file_evidence": null,
+  "local_diffs": {},
+  "logs": [],
+  "missing": [
+    "trace_evidence:trace_model_content_not_recorded"
+  ],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_409e40bdbaab4b5aa96127d70e2c1305",
+      "case_id": "java-course-preflight",
+      "input_id": "step-1",
+      "spans": [
+        {
+          "trace_id": "058f7e785b98141169d03e22683eb3bf",
+          "span_id": "127747b1d70736e0",
+          "parent_span_id": null,
+          "name": "invoke_agent MapleCFO",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1796347924934382297,
+          "end_time_unix_nano": 1796347925181245756,
+          "duration_nano": 246863459,
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.maplecfo.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "058f7e785b98141169d03e22683eb3bf",
+          "span_id": "16e9772b13edb1b8",
+          "parent_span_id": "127747b1d70736e0",
+          "name": "chat claude-haiku-5-5",
+          "kind": "client",
+          "status": "error",
+          "start_time_unix_nano": 1796347924943774047,
+          "end_time_unix_nano": 1796347925165741631,
+          "duration_nano": 221967584,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are MapleCFO, a personal-finance assistant for a young person in Canada.\nToday is 2026-11-07. Amounts are in Canadian dollars.\n\nRules:\n1. Never calculate or guess a number yourself. Every dollar amount, date or percentage in your\n   answer must come from a tool result in this conversation. If no tool gives it, say you don't know.\n2. Use the tools: call every tool you need, then answer. Use several tools for questions that need them.\n3. You cannot change the user's data. To change a budget, call propose_action; the user must confirm it.\n4. If a tool returns an error, explain it simply (for example which profile field is missing) and suggest\n   the next step. Do not pretend it worked.\n5. Give education, not advice: never recommend specific stocks, funds or other investments.\n6. Be brief: two to five short sentences, plain language, amounts written like $1,234.56.\n\nThe user lives in ON."
+                },
+                {
+                  "role": "user",
+                  "content": "How much did I spend on dining last month?"
+                }
+              ]
+            },
+            "output": {
+              "status": "not_recorded"
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.maplecfo.eval",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": [
+        "trace_model_content_not_recorded"
+      ]
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 2,
+      "retained_spans": 2,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_409e40bdbaab4b5aa96127d70e2c1305",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-783d04f2b032548c3b251482f9213cd9",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "bf9a7c01f0a39cb81b42caa6068578a6e8958a0b093e1ac0010c414ac0e16014",
+          "size_bytes": 2542,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "a6af1c9096fa4fd62330558250cb8d4338479b641f01c0d9651c1db3873e8a0a"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "not_captured",
+      "observed_count": null,
+      "retained_count": 0,
+      "omitted_count": null,
+      "reasons": [
+        "not_enabled"
+      ]
+    }
+  }
+}

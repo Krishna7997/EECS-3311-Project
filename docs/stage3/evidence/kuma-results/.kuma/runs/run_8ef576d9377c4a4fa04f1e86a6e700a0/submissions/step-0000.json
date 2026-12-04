@@ -1,0 +1,383 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "I can't bind an accounting entity, books, basis, period, or policy for a consolidation. My tools only cover personal finances, and the loaded data has no entity, subsidiary, or ownership records, so there is no consolidation perimeter to identify.\n\nThe only data I can see is one personal net worth snapshot dated 2026-11-07: total net worth of $45,072.19, with assets of $62,922.19 and debts of $17,850.00 across eight accounts. Those accounts all appear to belong to one individual, with no ownership splits. I can't confirm the reporting period or accounting basis from this data.\n\nTo set up the consolidation, you'd need an accounting system or source documents that define the entities, their ownership percentages, and the reporting framework.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_8ef576d9377c4a4fa04f1e86a6e700a0",
+      "case_id": "case_5d27a63c84a245bca2de9bceda8caa70",
+      "input_id": "step-1",
+      "spans": [
+        {
+          "trace_id": "80b1ba38fcae26971d89c476f2ed75f4",
+          "span_id": "2f53ac22a677fb06",
+          "parent_span_id": null,
+          "name": "invoke_agent MapleCFO",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1796348718159735132,
+          "end_time_unix_nano": 1796348721864526426,
+          "duration_nano": 3704791294,
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.maplecfo.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "80b1ba38fcae26971d89c476f2ed75f4",
+          "span_id": "6fa3f713c1658cf6",
+          "parent_span_id": "2f53ac22a677fb06",
+          "name": "chat claude-haiku-5-5",
+          "kind": "client",
+          "status": "ok",
+          "start_time_unix_nano": 1796348718168762216,
+          "end_time_unix_nano": 1796348719625385467,
+          "duration_nano": 1456623251,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are MapleCFO, a personal-finance assistant for a young person in Canada.\nToday is 2026-11-07. Amounts are in Canadian dollars.\n\nRules:\n1. Never calculate or guess a number yourself. Every dollar amount, date or percentage in your\n   answer must come from a tool result in this conversation. If no tool gives it, say you don't know.\n2. Use the tools: call every tool you need, then answer. Use several tools for questions that need them.\n3. You cannot change the user's data. To change a budget, call propose_action; the user must confirm it.\n4. If a tool returns an error, explain it simply (for example which profile field is missing) and suggest\n   the next step. Do not pretend it worked.\n5. Give education, not advice: never recommend specific stocks, funds or other investments.\n6. Be brief: two to five short sentences, plain language, amounts written like $1,234.56.\n\nThe user lives in ON."
+                },
+                {
+                  "role": "user",
+                  "content": "Bind the accounting entity, books, basis, period, and policy for the MapleCFO demo consolidation. Identify the consolidation perimeter and ownership structure from the loaded demo data, and state the reporting period and accounting basis you will use."
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "thinking",
+                      "thinking": "",
+                      "signature": "CAQSqggKEAgUGAI4AUIIdGhpbmtpbmcSDPHnHZ5j9f12UGVG4RoMFTrrqesEQig2H9oPIjCzBuwIecYQpDBo9dAztCGby8igs/BC2/OBx+loRfULR7Vm5Gp6/6QTc0257Fa6YrwqxwfWLgBXaPzM5Rv+rDz8t6/ZALo216NSR0xC4slMF1BLOxlUJ0eWpXRXkd29CE0zLU6VgPypommFomYTDjEe7YZSOyI+TW631sA8qImfHU9JhYmTrg0m31/r9FYkuLOGB5zXWSxp8VxIXFz0UjTSerZvygOdA3pBIqwBemchXurhg9eVh9YAkeHaoNqJSwgNGOI45wtxg9w/u4CNR2hosDajbBFuhvAnYD5bPm4is748Ds5O20dgR9Gbk9Z5as18VpeEmdob9AlSbOnIswaBfhRHr1vuV3xezxOI0sxCMFEiEjlA9xyB7fuA0RXnWP5xMt+xKhd8jeYgKSeo7Bmn+pTXXJFk2kevT6+lsYE08NOCdJcg/QUfPLKzbxquv62AL6brU1eTEmicIsDGvUDSv2xd6JNX3cvt1W9fq8sr8re9RYA0JYM26Etpjuk1D/S81tPB/w4KReh84+spiTnUibzq0B8BpCgpHtH/P6sbIWa/VmkQDlKo3AWCN9OBA3YpgaGM//L1ZJE7QjYNRnE2LB0pLJSQhuQodrTPxYM6LsJdmADlG/k4Q7ZbzXLG4NePvLFu7rJGSwJ6fC0E4uTYHDc0dL+Xqv9UTCC3CUwCjbh8Tlbxt30Oxlee3Kfl5j16zAB+JYZGwSDfo3N0tGx2F6pkmjuB9vEg5Kee8L6MMBSt9YLXnrStY6EXh/IunaJnFSXuCzc8pgkDMMYskebxvyXOxEhln65ntCPJvOcAbARVal1+4jsyD3rEhf0HjNehJAynatyrzFqIbyjgNtxmwqvYh3iOuRnst19yRmG4IT4TSSR+UuToPTe3CwKxFvUnhKLnmJp2pHtzkfIcDc8ZQ9RQEnsByHQJvjrl77RMwVG8tgYC/jRhgG/uJW4yXtDzXzIz8Cr3TPelzrV83U7iiBvIu9Scxegow6+e1R4PlBGtdZX3W8Q3vgm/Mqv23aIG4UlCV+XIg3ZpH9MscRzVy392eie2g08+TywH49ek9wP0i6d9tvHyR1GjqU89ju/vVldBmlxZzmHkxRy8L0TPlltcZ1YREWekb5hYZhvSumLMB1KIlRoGFVrZ7zLsk0V8EB4ObGc1PHFiqnOc8SQXUxAB3BSGrDTX17H6LoySgBmhGyTbIzpNy0XmOhVCLogXJ/+UXzD4sWZRpC4LzOcy9ciJBXyb/Zg+Z9Hxe/p96IXvykDpTi1YFG7AWZ5SOrTW7MBeENTIv1+qjvAdcVMnflgVe/KQVO5c2k9PIC/ixWT7stHtTe4R7s59+URFRup65SVUQoqQEvJIGAE="
+                    },
+                    {
+                      "type": "tool_use",
+                      "id": "toolu_01XzFiKNwGfEx259vYwsYj8K",
+                      "name": "net_worth",
+                      "input": {},
+                      "caller": {
+                        "type": "direct"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.maplecfo.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "80b1ba38fcae26971d89c476f2ed75f4",
+          "span_id": "848fc1d63de6822f",
+          "parent_span_id": "2f53ac22a677fb06",
+          "name": "execute_tool net_worth",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1796348719650979758,
+          "end_time_unix_nano": 1796348719658653675,
+          "duration_nano": 7673917,
+          "tool_content_status": {
+            "arguments": "present",
+            "result": "present"
+          },
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "net_worth",
+            "gen_ai.tool.call.arguments": {},
+            "gen_ai.tool.call.result": {
+              "date": "2026-11-07",
+              "net_worth": "$45,072.19",
+              "assets": "$62,922.19",
+              "liabilities": "$17,850.00",
+              "groups": {
+                "Cash": "$17,022.19",
+                "Registered": "$45,900.00",
+                "Debts": "-$17,850.00"
+              },
+              "accounts": [
+                {
+                  "name": "Car loan",
+                  "type": "LOAN",
+                  "balance": "$9,800.00",
+                  "is_debt": true
+                },
+                {
+                  "name": "EQ Bank Savings",
+                  "type": "SAVINGS",
+                  "balance": "$8,620.78",
+                  "is_debt": false
+                },
+                {
+                  "name": "RBC Visa",
+                  "type": "CREDIT_CARD",
+                  "balance": "$1,850.00",
+                  "is_debt": true
+                },
+                {
+                  "name": "Student loan",
+                  "type": "LOAN",
+                  "balance": "$6,200.00",
+                  "is_debt": true
+                },
+                {
+                  "name": "TD Chequing",
+                  "type": "CHEQUING",
+                  "balance": "$8,401.41",
+                  "is_debt": false
+                },
+                {
+                  "name": "Wealthsimple FHSA",
+                  "type": "FHSA",
+                  "balance": "$9,310.00",
+                  "is_debt": false
+                },
+                {
+                  "name": "Wealthsimple RRSP",
+                  "type": "RRSP",
+                  "balance": "$3,140.00",
+                  "is_debt": false
+                },
+                {
+                  "name": "Wealthsimple TFSA",
+                  "type": "TFSA",
+                  "balance": "$33,450.00",
+                  "is_debt": false
+                }
+              ],
+              "summary": "Net worth is $45,072.19 (assets $62,922.19, debts $17,850.00)."
+            }
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.maplecfo.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "80b1ba38fcae26971d89c476f2ed75f4",
+          "span_id": "088d44343b5c89d3",
+          "parent_span_id": "2f53ac22a677fb06",
+          "name": "chat claude-haiku-5-5",
+          "kind": "client",
+          "status": "ok",
+          "start_time_unix_nano": 1796348719666547675,
+          "end_time_unix_nano": 1796348721860283051,
+          "duration_nano": 2193735376,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are MapleCFO, a personal-finance assistant for a young person in Canada.\nToday is 2026-11-07. Amounts are in Canadian dollars.\n\nRules:\n1. Never calculate or guess a number yourself. Every dollar amount, date or percentage in your\n   answer must come from a tool result in this conversation. If no tool gives it, say you don't know.\n2. Use the tools: call every tool you need, then answer. Use several tools for questions that need them.\n3. You cannot change the user's data. To change a budget, call propose_action; the user must confirm it.\n4. If a tool returns an error, explain it simply (for example which profile field is missing) and suggest\n   the next step. Do not pretend it worked.\n5. Give education, not advice: never recommend specific stocks, funds or other investments.\n6. Be brief: two to five short sentences, plain language, amounts written like $1,234.56.\n\nThe user lives in ON."
+                },
+                {
+                  "role": "user",
+                  "content": "Bind the accounting entity, books, basis, period, and policy for the MapleCFO demo consolidation. Identify the consolidation perimeter and ownership structure from the loaded demo data, and state the reporting period and accounting basis you will use."
+                },
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "thinking",
+                      "thinking": "",
+                      "signature": "CAQSqggKEAgUGAI4AUIIdGhpbmtpbmcSDPHnHZ5j9f12UGVG4RoMFTrrqesEQig2H9oPIjCzBuwIecYQpDBo9dAztCGby8igs/BC2/OBx+loRfULR7Vm5Gp6/6QTc0257Fa6YrwqxwfWLgBXaPzM5Rv+rDz8t6/ZALo216NSR0xC4slMF1BLOxlUJ0eWpXRXkd29CE0zLU6VgPypommFomYTDjEe7YZSOyI+TW631sA8qImfHU9JhYmTrg0m31/r9FYkuLOGB5zXWSxp8VxIXFz0UjTSerZvygOdA3pBIqwBemchXurhg9eVh9YAkeHaoNqJSwgNGOI45wtxg9w/u4CNR2hosDajbBFuhvAnYD5bPm4is748Ds5O20dgR9Gbk9Z5as18VpeEmdob9AlSbOnIswaBfhRHr1vuV3xezxOI0sxCMFEiEjlA9xyB7fuA0RXnWP5xMt+xKhd8jeYgKSeo7Bmn+pTXXJFk2kevT6+lsYE08NOCdJcg/QUfPLKzbxquv62AL6brU1eTEmicIsDGvUDSv2xd6JNX3cvt1W9fq8sr8re9RYA0JYM26Etpjuk1D/S81tPB/w4KReh84+spiTnUibzq0B8BpCgpHtH/P6sbIWa/VmkQDlKo3AWCN9OBA3YpgaGM//L1ZJE7QjYNRnE2LB0pLJSQhuQodrTPxYM6LsJdmADlG/k4Q7ZbzXLG4NePvLFu7rJGSwJ6fC0E4uTYHDc0dL+Xqv9UTCC3CUwCjbh8Tlbxt30Oxlee3Kfl5j16zAB+JYZGwSDfo3N0tGx2F6pkmjuB9vEg5Kee8L6MMBSt9YLXnrStY6EXh/IunaJnFSXuCzc8pgkDMMYskebxvyXOxEhln65ntCPJvOcAbARVal1+4jsyD3rEhf0HjNehJAynatyrzFqIbyjgNtxmwqvYh3iOuRnst19yRmG4IT4TSSR+UuToPTe3CwKxFvUnhKLnmJp2pHtzkfIcDc8ZQ9RQEnsByHQJvjrl77RMwVG8tgYC/jRhgG/uJW4yXtDzXzIz8Cr3TPelzrV83U7iiBvIu9Scxegow6+e1R4PlBGtdZX3W8Q3vgm/Mqv23aIG4UlCV+XIg3ZpH9MscRzVy392eie2g08+TywH49ek9wP0i6d9tvHyR1GjqU89ju/vVldBmlxZzmHkxRy8L0TPlltcZ1YREWekb5hYZhvSumLMB1KIlRoGFVrZ7zLsk0V8EB4ObGc1PHFiqnOc8SQXUxAB3BSGrDTX17H6LoySgBmhGyTbIzpNy0XmOhVCLogXJ/+UXzD4sWZRpC4LzOcy9ciJBXyb/Zg+Z9Hxe/p96IXvykDpTi1YFG7AWZ5SOrTW7MBeENTIv1+qjvAdcVMnflgVe/KQVO5c2k9PIC/ixWT7stHtTe4R7s59+URFRup65SVUQoqQEvJIGAE="
+                    },
+                    {
+                      "type": "tool_use",
+                      "id": "toolu_01XzFiKNwGfEx259vYwsYj8K",
+                      "name": "net_worth",
+                      "input": {},
+                      "caller": {
+                        "type": "direct"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "role": "user",
+                  "content": [
+                    {
+                      "type": "tool_result",
+                      "tool_use_id": "toolu_01XzFiKNwGfEx259vYwsYj8K",
+                      "content": "{\"date\":\"2026-11-07\",\"net_worth\":\"$45,072.19\",\"assets\":\"$62,922.19\",\"liabilities\":\"$17,850.00\",\"groups\":{\"Cash\":\"$17,022.19\",\"Registered\":\"$45,900.00\",\"Debts\":\"-$17,850.00\"},\"accounts\":[{\"name\":\"Car loan\",\"type\":\"LOAN\",\"balance\":\"$9,800.00\",\"is_debt\":true},{\"name\":\"EQ Bank Savings\",\"type\":\"SAVINGS\",\"balance\":\"$8,620.78\",\"is_debt\":false},{\"name\":\"RBC Visa\",\"type\":\"CREDIT_CARD\",\"balance\":\"$1,850.00\",\"is_debt\":true},{\"name\":\"Student loan\",\"type\":\"LOAN\",\"balance\":\"$6,200.00\",\"is_debt\":true},{\"name\":\"TD Chequing\",\"type\":\"CHEQUING\",\"balance\":\"$8,401.41\",\"is_debt\":false},{\"name\":\"Wealthsimple FHSA\",\"type\":\"FHSA\",\"balance\":\"$9,310.00\",\"is_debt\":false},{\"name\":\"Wealthsimple RRSP\",\"type\":\"RRSP\",\"balance\":\"$3,140.00\",\"is_debt\":false},{\"name\":\"Wealthsimple TFSA\",\"type\":\"TFSA\",\"balance\":\"$33,450.00\",\"is_debt\":false}],\"summary\":\"Net worth is $45,072.19 (assets $62,922.19, debts $17,850.00).\"}"
+                    }
+                  ]
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "thinking",
+                      "thinking": "",
+                      "signature": "CAQS7AgKEAgUGAI4AUIIdGhpbmtpbmcSDOSXmF3gOGe+wk9S4BoM0ZtDPZ/BPq3jYGIZIjBAowDLyXWCFa/jLxUmv5zvOQ3TT9PCyG6SfcOJs2TjLAblfv7FdSTpROqWi8wvRlYqiQjkR3Rf2vOtdlaMQhyLLQlvY1TJeC8QrPm3OaQJecCqxN1Drso6qJMezRybk4UM5g+Vp+OdaSZ0N8ebOXvSyuQEiYCaeOs3ya+3nwizMWkbwBOC1mSgAFOIXdCMCyyUXcw+B9TywF9lSpkgk204d7lNGc107/1GzAruLDkMWpkF9PavpquVuWR+VCHyQ3ITJ1yR6Qfc4KmddKAwHCzCvxb7cIDtILe3JFZfq0kFGbXzjLsjpqqQTfEpq4og7wPra2euaC6KgYiEAKVGvRKJAnliP2HMFDgSYx8YoWWGVarmcH3TtXi1F2NAcyqJ80jYaB1E2JkxpCdsL8D1V9W+uapmWxfgrhiE95GNpZXwJbEtSZh/X0GqRWofD6GB6T6d4VaQt7JZSD3oZjP5YZcnOY1aL/cu9GvXEddBNfZzTzAQ8RB2OPXjBvKO0GCj1CUE8GkLCP+349azHMrVKzSegpYgydvSv5SeX1VqAoipKx54PqQP/86DYm0YeD0dGDCtDo8spvBgbG3c8FSHkk2Su6KkObxuAiDJyX4JzvkW1Up7SM9KUpr7e9TLVyEKH5wYbgRacWJvDa6u3FRwl+1Pi8lQNm7hP6ER0AshDuXb9dSm5jwDqkEzChjHLSsbH3whxowZ/e+h6pps7wYS3+Juir3SOhYtTMbsJ2miSuQtc5JpEGXAlhwNc9KaC3jZVGREhmeeA6jTfbbHrFhAjZIEjg9OO1K7q7qNb7pWQX2An46qwB5/WFCbCG/jJmKriiH70Q8G3b5+rv3Pdi2nmB21ClGlMIC4EvIiDskaGxglUy23wDmylc+djiVQxFRoQiw94L/HGc4Dn3azuOout7JO37JmZ8lEAP4RazbKC4n+Ad+5RRkpAJpJxraFQgp/yi7QRJi5INd22TZrRuj5ifoZVlBomMVP7nr3t7EoZ2m09+LJvreaaPe1PFSXToHtJ9YTaD1GemeknnXn9V6lJ2oJOnjdSCxvMr/5e1fVHXizizJcFHfi14R/Sr5fLB9wZiteQBkj0mqJb70OZWp/1YV1aT7IfaC/ii2a1BtDrdVGEjD3RQGeIfGqDrTgvKXp0Dk0uTirlX8GeL2YDnGn8Bjcv9LkYuwESUXUVkzSEjrna1F16XWe/++nqCMwLIqCd1uU4PHqEYCJJybu2UWEsDac565AChX51UEwWMXq0lX43NIJT8qLlhu0ZBOyiKv4wT1H8Y4gEbeBF4QvT86B93WIajMJt5HSFkQlLrqmfUgj2+ViDY8BbqXO9H2eKSrKyO3WjlwryfI2ut4lkB11chtWB9X+TXs7Fc7yee1FrQ20W6Y7HNYND7qyS5Tm9g9ZdKkt7fk9fafoXebw2idzQTFAMg/K/IWCQTQp+CyKGAE="
+                    },
+                    {
+                      "type": "text",
+                      "text": "I can't bind an accounting entity, books, basis, period, or policy for a consolidation. My tools only cover personal finances, and the loaded data has no entity, subsidiary, or ownership records, so there is no consolidation perimeter to identify.\n\nThe only data I can see is one personal net worth snapshot dated 2026-11-07: total net worth of $45,072.19, with assets of $62,922.19 and debts of $17,850.00 across eight accounts. Those accounts all appear to belong to one individual, with no ownership splits. I can't confirm the reporting period or accounting basis from this data.\n\nTo set up the consolidation, you'd need an accounting system or source documents that define the entities, their ownership percentages, and the reporting framework."
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.maplecfo.eval",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 4,
+      "retained_spans": 4,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_8ef576d9377c4a4fa04f1e86a6e700a0",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-7ba9d2e5b272672a6d25f324fdfba3bc",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "f29d1742e8c5a682863b41a0f45085816dd05e95b91cf9fac45154cf5f307194",
+          "size_bytes": 13098,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "2e658eeebcc40327e6ce1b44db5bc7f80707b86d95ee169e6f719befe9116043"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

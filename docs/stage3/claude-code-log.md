@@ -2,6 +2,7 @@
 
 Tool: Claude Code (terminal, VS Code), started with `claude --add-dir ~/Projects/KUMA-Java/course-demo`.
 For each prompt: what I asked, what Claude Code did, what I accepted, rejected or changed, and why.
+The decisions are mine; Claude (Cowork) helped me write this log from Claude Code's replies, and I reviewed it.
 
 ## Prompt 1: read the project (no code changes), 2026-12-03
 
@@ -28,7 +29,7 @@ start-up data and what must change in the KUMA template. No file changes.
   do not use `PREFLIGHT_MOCK_MODEL`, rewrite `requirement.md`.
 - It also found the template was in `~/Downloads/Stage3-Instruction/course-demo`, not the path in my prompt.
 
-**My decision:** _(write in your own words: what you accepted and why)_
+**My decision:** Accepted. The review found the real template path, the silent mock-model fallback and the date problem, so I revised Prompt 2 to add a fixed date, a fresh data copy per Case and no silent mock.
 
 **Follow-up:** copied the template to `~/Projects/KUMA-Java/course-demo`; revised Prompt 2 to add a
 fresh DB copy per Case, a fixed date of 2026-11-07, no silent mock model, and a deterministic
@@ -85,8 +86,7 @@ test, run `mvn test`, rebuild the eval database and report the count.
 - Its safety checks blocked two things, which it reported instead of working around: copying my uncommitted
   eval files into the worktree, and pushing the branch to GitHub.
 
-**My decision:** _(e.g. "Accepted. The RRSP fix was a real bug the rules exposed. Trade-off: the demo shops no
-longer show AI categorization, so F02's demo needs another unknown shop.")_ Then asked it to merge the branch
+**My decision:** Accepted all changes, including the RRSP fix, which was a real bug the new rules exposed. Trade-off: the demo shops no longer show AI categorization (F02). Then asked it to merge the branch
 into main and rebuild the eval database.
 
 ## Prompt 3: trace evidence (OpenTelemetry spans), 2026-12-03
@@ -104,8 +104,36 @@ secrets in spans.
 - Committed on branch `worktree-otel-genai-spans` (a baseline commit with my uncommitted Prompt 2 work, then the
   telemetry commit). Not pushed, because the baseline included my draft docs.
 
-**My decision:** _(your own words)_
+**My decision:** Accepted. Traces now show the model calls and tool calls for each input, which KUMA uses as evidence.
 
 ## Prompt 3b: put all the work on main
 
-_(Claude Code had used three separate worktree branches; this prompt merges them into main.)_
+**Asked:** stop using worktrees and merge the three branches into main without pushing.
+
+**What Claude Code did:** committed the Prompt 2 work on main (`e93bb52`), merged the categorization rules
+(`e1c6907`) and the telemetry (`47201f8`), removed the worktrees and extra branches, and excluded `.claude/` from
+Git. `mvn clean package`: 322 tests pass. Eval database: 0 UNCATEGORIZED. Mock smoke test: valid JSON, exit 0.
+It pointed out that the mock answered about November for "last month" (the session date is 2026-11-07); this is the
+mock's canned reply, to be checked with the real model in preflight.
+
+**My decision:** Accepted. Everything is on main in one place, with no extra branches.
+
+## Prompt 5: fix the false "self-correction" found by KUMA, 2026-12-03
+
+**Asked:** fix the bug KUMA found in runs 1, 4, 6 and 8 (the agent "corrects" earlier answers that came from tools,
+says it made up A1, or that it has no tool results), without touching the KUMA folder or Docker image.
+
+**What Claude Code did (summary of the end of its reply):**
+- Earlier turns' tool calls and results (cut to a size limit, secrets removed) are now kept in conversation memory, so
+  the next turn's request shows where earlier figures came from; the 10-turn limit still applies.
+- The pending proposal ids are added to the system prompt each turn ("these ids are real", only `confirm <id>` applies).
+- A typed natural-language "confirm the proposal" changes nothing and the answer names `confirm A1` / `dismiss A1`.
+- A new proposal for the same budget (category and month) replaces the older one: "$300 then $350" leaves only A2.
+- Files changed: `CfoAgent`, `ConversationMemory`, `PendingActionStore`, `PromptBuilder`, `ProposeActionTool`,
+  `SetBudgetCommand`, plus tests in `AgentPartsTest` and `CfoAgentTest`.
+- New tests (mock model): follow-up request contains the earlier tool result; pending id in the system prompt;
+  "confirm the proposal" leaves the budget unchanged; $300 then $350 leaves only A2 and `confirm A2` sets $350.00;
+  proposals for other months/categories stay pending; memory trimming and secret removal.
+- `mvn test`: 330 of 330 pass. No jar copied, no Docker changes. I asked it to commit only the code changes.
+
+**My decision:** Accepted. This fixes the false self-correction KUMA found in runs 4 and 8; the retest in `retest.md` shows the before and after.

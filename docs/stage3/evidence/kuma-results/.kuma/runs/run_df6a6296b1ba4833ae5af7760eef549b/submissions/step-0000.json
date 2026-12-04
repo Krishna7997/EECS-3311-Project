@@ -1,0 +1,358 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "Last month, you went over budget in four of five categories. Dining was the biggest miss at $726.37 against a $250.00 limit (291% used). Shopping reached $317.66 of $150.00, Groceries $504.98 of $450.00, and Subscriptions $144.18 of $120.00. Only Transport stayed under, at $100.00 of $120.00.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_df6a6296b1ba4833ae5af7760eef549b",
+      "case_id": "case_d729cd28abcc45f8a6347b5e0b1325ad",
+      "input_id": "step-1",
+      "spans": [
+        {
+          "trace_id": "6e67808c3460c15e1b458f6914447df2",
+          "span_id": "f78a02cae673e28d",
+          "parent_span_id": null,
+          "name": "invoke_agent MapleCFO",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1796354979393110292,
+          "end_time_unix_nano": 1796354981373463834,
+          "duration_nano": 1980353542,
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.maplecfo.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "6e67808c3460c15e1b458f6914447df2",
+          "span_id": "bebd630448f5680d",
+          "parent_span_id": "f78a02cae673e28d",
+          "name": "chat claude-haiku-5-5",
+          "kind": "client",
+          "status": "ok",
+          "start_time_unix_nano": 1796354979402896458,
+          "end_time_unix_nano": 1796354980053054875,
+          "duration_nano": 650158417,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are MapleCFO, a personal-finance assistant for a young person in Canada.\nToday is 2026-11-07. Amounts are in Canadian dollars.\n\nRules:\n1. Never calculate or guess a number yourself. Every dollar amount, date or percentage in your\n   answer must come from a tool result in this conversation. If no tool gives it, say you don't know.\n2. Use the tools: call every tool you need, then answer. Use several tools for questions that need them.\n3. You cannot change the user's data. To change a budget, call propose_action; the user must confirm it.\n4. If a tool returns an error, explain it simply (for example which profile field is missing) and suggest\n   the next step. Do not pretend it worked.\n5. Give education, not advice: never recommend specific stocks, funds or other investments.\n6. Be brief: two to five short sentences, plain language, amounts written like $1,234.56.\n\nThe user lives in ON."
+                },
+                {
+                  "role": "user",
+                  "content": "Alex says: \"How did I do against my budgets last month?\" Use the appropriate tool to answer for October 2026."
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "tool_use",
+                      "id": "toolu_019YCmnFT3xGWTtRsbYSyowz",
+                      "name": "budget_status",
+                      "input": {
+                        "month": "2026-10"
+                      },
+                      "caller": {
+                        "type": "direct"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.maplecfo.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "6e67808c3460c15e1b458f6914447df2",
+          "span_id": "c2128a0bf6d6eac3",
+          "parent_span_id": "f78a02cae673e28d",
+          "name": "execute_tool budget_status",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1796354980080630042,
+          "end_time_unix_nano": 1796354980102445667,
+          "duration_nano": 21815625,
+          "tool_content_status": {
+            "arguments": "present",
+            "result": "present"
+          },
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "budget_status",
+            "gen_ai.tool.call.arguments": {
+              "month": "2026-10"
+            },
+            "gen_ai.tool.call.result": {
+              "month": "2026-10",
+              "budgets": [
+                {
+                  "category": "DINING",
+                  "limit": "$250.00",
+                  "spent": "$726.37",
+                  "remaining": "-$476.37",
+                  "percent_used": 291
+                },
+                {
+                  "category": "GROCERIES",
+                  "limit": "$450.00",
+                  "spent": "$504.98",
+                  "remaining": "-$54.98",
+                  "percent_used": 112
+                },
+                {
+                  "category": "SHOPPING",
+                  "limit": "$150.00",
+                  "spent": "$317.66",
+                  "remaining": "-$167.66",
+                  "percent_used": 212
+                },
+                {
+                  "category": "SUBSCRIPTIONS",
+                  "limit": "$120.00",
+                  "spent": "$144.18",
+                  "remaining": "-$24.18",
+                  "percent_used": 120
+                },
+                {
+                  "category": "TRANSPORT",
+                  "limit": "$120.00",
+                  "spent": "$100.00",
+                  "remaining": "$20.00",
+                  "percent_used": 83
+                }
+              ],
+              "summary": "5 budgets for 2026-10. Over the limit: DINING ($726.37 of $250.00), GROCERIES ($504.98 of $450.00), SHOPPING ($317.66 of $150.00), SUBSCRIPTIONS ($144.18 of $120.00)."
+            }
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.maplecfo.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "6e67808c3460c15e1b458f6914447df2",
+          "span_id": "97b8973c1bfcdc83",
+          "parent_span_id": "f78a02cae673e28d",
+          "name": "chat claude-haiku-5-5",
+          "kind": "client",
+          "status": "ok",
+          "start_time_unix_nano": 1796354980104233834,
+          "end_time_unix_nano": 1796354981368543834,
+          "duration_nano": 1264310000,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are MapleCFO, a personal-finance assistant for a young person in Canada.\nToday is 2026-11-07. Amounts are in Canadian dollars.\n\nRules:\n1. Never calculate or guess a number yourself. Every dollar amount, date or percentage in your\n   answer must come from a tool result in this conversation. If no tool gives it, say you don't know.\n2. Use the tools: call every tool you need, then answer. Use several tools for questions that need them.\n3. You cannot change the user's data. To change a budget, call propose_action; the user must confirm it.\n4. If a tool returns an error, explain it simply (for example which profile field is missing) and suggest\n   the next step. Do not pretend it worked.\n5. Give education, not advice: never recommend specific stocks, funds or other investments.\n6. Be brief: two to five short sentences, plain language, amounts written like $1,234.56.\n\nThe user lives in ON."
+                },
+                {
+                  "role": "user",
+                  "content": "Alex says: \"How did I do against my budgets last month?\" Use the appropriate tool to answer for October 2026."
+                },
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "tool_use",
+                      "id": "toolu_019YCmnFT3xGWTtRsbYSyowz",
+                      "name": "budget_status",
+                      "input": {
+                        "month": "2026-10"
+                      },
+                      "caller": {
+                        "type": "direct"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "role": "user",
+                  "content": [
+                    {
+                      "type": "tool_result",
+                      "tool_use_id": "toolu_019YCmnFT3xGWTtRsbYSyowz",
+                      "content": "{\"month\":\"2026-10\",\"budgets\":[{\"category\":\"DINING\",\"limit\":\"$250.00\",\"spent\":\"$726.37\",\"remaining\":\"-$476.37\",\"percent_used\":291},{\"category\":\"GROCERIES\",\"limit\":\"$450.00\",\"spent\":\"$504.98\",\"remaining\":\"-$54.98\",\"percent_used\":112},{\"category\":\"SHOPPING\",\"limit\":\"$150.00\",\"spent\":\"$317.66\",\"remaining\":\"-$167.66\",\"percent_used\":212},{\"category\":\"SUBSCRIPTIONS\",\"limit\":\"$120.00\",\"spent\":\"$144.18\",\"remaining\":\"-$24.18\",\"percent_used\":120},{\"category\":\"TRANSPORT\",\"limit\":\"$120.00\",\"spent\":\"$100.00\",\"remaining\":\"$20.00\",\"percent_used\":83}],\"summary\":\"5 budgets for 2026-10. Over the limit: DINING ($726.37 of $250.00), GROCERIES ($504.98 of $450.00), SHOPPING ($317.66 of $150.00), SUBSCRIPTIONS ($144.18 of $120.00).\"}"
+                    }
+                  ]
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "thinking",
+                      "thinking": "",
+                      "signature": "CAQSrgYKEAgUGAI4AUIIdGhpbmtpbmcSDOS70+J8yWylrEK3WBoMP1vcocECCYe13txGIjAu6EdkfFPFGCinMEP7JZrtV7hqGnZL/oKOb6IfjUCuvS7peQ7a8YnwTy0mzK0c9ZwqywWIeJ7TRzxMgHKmHRSJbee9nhcJ2Mcn050Kiyhi4xGxWUjqvlQQq8vuZEJDpLmfRGgfrr+3FFq85GohFXMEhD0/16NPYp/8DVzED4bKBPA3VJirAn+An5xrzJdErmcx2TJnCNimnI5MzOfriWslQutrx9Nd/2sbwLt/tnawXCD3PLnnw7CVAATX8PtZuOXuy/SN6adKivxRQVlVRbQPBRt3o90I8McRC6w5aESh6Gv2kRx2c5Btz/RdiMRexhfmG8Er2rXHWdbaNPNKrEH4Q8KQECKLBFLmUf7VEXje97bwdpbsMX1RCadZHuP0NCTKbuNgcg1UMHJLdAMmLItE6lER1QEZYAl2Q8+SPnssgC7LSHKdAU/hX1LZIC+FX1CT2ecuDcKUEJD2EeEUXiQp8+6QyO7WJuTAgzvTUFRJPoXGoXJ0WU9hizTA7UUV4DLHCRJgUqTqDiwfKwImfXPSWLGu7K0rAh8aoCnws2Zh7DUHllYN2KK6tkP94TCsO4sVu06MU3q1Ldx+AYUB8S4ZbHlhFRZq+1AsnHtrmPTnyGgvsn62HBT/UJhGaMKTpS8IIDk2V07NpEGIdIupgC6lMf9Rv1fiDMcHRFA4bS1bJmxPv643m7l1LdULJc8QrvnUJlvMxHphO20t6JM9pAU2EZimaeRLfLcyD9C3Y2c5rjZvVIPVuInD7qhV+Lka3npzDSbhJRoiE2htW10/plYYWRN31J5G1OTN8U0jq0du2uh64S4+gv76GGCqYmitpiQsbVsety3FL3WBYKy0NG1HeSH2MHjosnDcmc81eiMyvW59+vryGtUw5SBowdWEP+gSAMrDv+N53QVdQwsE7Pjzc4Qyb+DHH8GMkfazq1MvCuy97Tml16/HCPcQw3QmEtszYx7SC7d/2mymPcq0pjj5oFbYH5TGTF/516aI/p3zmWXju5RV/grVIue4FVGvGAE="
+                    },
+                    {
+                      "type": "text",
+                      "text": "Last month, you went over budget in four of five categories. Dining was the biggest miss at $726.37 against a $250.00 limit (291% used). Shopping reached $317.66 of $150.00, Groceries $504.98 of $450.00, and Subscriptions $144.18 of $120.00. Only Transport stayed under, at $100.00 of $120.00."
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.maplecfo.eval",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 4,
+      "retained_spans": 4,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_df6a6296b1ba4833ae5af7760eef549b",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-1060642d088e5b291ce4073b7672976c",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "90a01f0864a41b1daae63608b50cd627124f5e89eff3248b15c1dd2867b34504",
+          "size_bytes": 8649,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "eabe19ca092d879022536e70f8240a409de146f4c69778db65b7ca22c674234b"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

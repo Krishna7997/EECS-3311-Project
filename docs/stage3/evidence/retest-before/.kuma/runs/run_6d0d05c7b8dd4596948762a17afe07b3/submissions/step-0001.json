@@ -1,0 +1,456 @@
+{
+  "input_id": "step-2",
+  "status": "completed",
+  "output": "I've proposed setting your November 2026 Dining budget to $350.00 (action A2). Nothing changes until you confirm it.\n  To apply this change type: confirm A2   (or: dismiss A2)",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": null,
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_6d0d05c7b8dd4596948762a17afe07b3",
+      "case_id": "java-course-preflight",
+      "input_id": "step-2",
+      "spans": [
+        {
+          "trace_id": "4ea8862a0e3d06db9527eb7d98a18aa0",
+          "span_id": "8db47c184a80fbe7",
+          "parent_span_id": null,
+          "name": "invoke_agent MapleCFO",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1796354827864816139,
+          "end_time_unix_nano": 1796354829920482931,
+          "duration_nano": 2055666792,
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.maplecfo.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "4ea8862a0e3d06db9527eb7d98a18aa0",
+          "span_id": "d98c792a941bda36",
+          "parent_span_id": "8db47c184a80fbe7",
+          "name": "chat claude-haiku-5-5",
+          "kind": "client",
+          "status": "ok",
+          "start_time_unix_nano": 1796354827866735014,
+          "end_time_unix_nano": 1796354828609914972,
+          "duration_nano": 743179958,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are MapleCFO, a personal-finance assistant for a young person in Canada.\nToday is 2026-11-07. Amounts are in Canadian dollars.\n\nRules:\n1. Never calculate or guess a number yourself. Every dollar amount, date or percentage in your\n   answer must come from a tool result in this conversation. If no tool gives it, say you don't know.\n2. Use the tools: call every tool you need, then answer. Use several tools for questions that need them.\n3. You cannot change the user's data. To change a budget, call propose_action; the user must confirm it.\n4. If a tool returns an error, explain it simply (for example which profile field is missing) and suggest\n   the next step. Do not pretend it worked.\n5. Give education, not advice: never recommend specific stocks, funds or other investments.\n6. Be brief: two to five short sentences, plain language, amounts written like $1,234.56.\n\nThe user lives in ON."
+                },
+                {
+                  "role": "user",
+                  "content": "Set my dining budget for November 2026 to $300."
+                },
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "I've proposed a Dining budget of $300.00 for November 2026. It won't take effect until you confirm it."
+                    }
+                  ]
+                },
+                {
+                  "role": "user",
+                  "content": "Actually, make it $350 instead."
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "tool_use",
+                      "id": "toolu_013yQenvvbcf8rKR7beoVowx",
+                      "name": "propose_action",
+                      "input": {
+                        "action": "set_budget",
+                        "category": "DINING",
+                        "amount": 350,
+                        "month": "2026-11"
+                      },
+                      "caller": {
+                        "type": "direct"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.maplecfo.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "4ea8862a0e3d06db9527eb7d98a18aa0",
+          "span_id": "c4cd46c15ee612e9",
+          "parent_span_id": "8db47c184a80fbe7",
+          "name": "execute_tool propose_action",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1796354828611584639,
+          "end_time_unix_nano": 1796354828612950014,
+          "duration_nano": 1365375,
+          "tool_content_status": {
+            "arguments": "present",
+            "result": "present"
+          },
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "propose_action",
+            "gen_ai.tool.call.arguments": {
+              "action": "set_budget",
+              "category": "DINING",
+              "amount": 350,
+              "month": "2026-11"
+            },
+            "gen_ai.tool.call.result": {
+              "action_id": "A2",
+              "description": "Set DINING budget for 2026-11 to $350.00",
+              "summary": "Proposed: Set DINING budget for 2026-11 to $350.00. It will only be applied if you confirm it (action A2)."
+            }
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.maplecfo.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "4ea8862a0e3d06db9527eb7d98a18aa0",
+          "span_id": "3a4bdcb0963b1c59",
+          "parent_span_id": "8db47c184a80fbe7",
+          "name": "chat claude-haiku-5-5",
+          "kind": "client",
+          "status": "ok",
+          "start_time_unix_nano": 1796354828615408555,
+          "end_time_unix_nano": 1796354829271461806,
+          "duration_nano": 656053251,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are MapleCFO, a personal-finance assistant for a young person in Canada.\nToday is 2026-11-07. Amounts are in Canadian dollars.\n\nRules:\n1. Never calculate or guess a number yourself. Every dollar amount, date or percentage in your\n   answer must come from a tool result in this conversation. If no tool gives it, say you don't know.\n2. Use the tools: call every tool you need, then answer. Use several tools for questions that need them.\n3. You cannot change the user's data. To change a budget, call propose_action; the user must confirm it.\n4. If a tool returns an error, explain it simply (for example which profile field is missing) and suggest\n   the next step. Do not pretend it worked.\n5. Give education, not advice: never recommend specific stocks, funds or other investments.\n6. Be brief: two to five short sentences, plain language, amounts written like $1,234.56.\n\nThe user lives in ON."
+                },
+                {
+                  "role": "user",
+                  "content": "Set my dining budget for November 2026 to $300."
+                },
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "I've proposed a Dining budget of $300.00 for November 2026. It won't take effect until you confirm it."
+                    }
+                  ]
+                },
+                {
+                  "role": "user",
+                  "content": "Actually, make it $350 instead."
+                },
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "tool_use",
+                      "id": "toolu_013yQenvvbcf8rKR7beoVowx",
+                      "name": "propose_action",
+                      "input": {
+                        "action": "set_budget",
+                        "category": "DINING",
+                        "amount": 350,
+                        "month": "2026-11"
+                      },
+                      "caller": {
+                        "type": "direct"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "role": "user",
+                  "content": [
+                    {
+                      "type": "tool_result",
+                      "tool_use_id": "toolu_013yQenvvbcf8rKR7beoVowx",
+                      "content": "{\"action_id\":\"A2\",\"description\":\"Set DINING budget for 2026-11 to $350.00\",\"summary\":\"Proposed: Set DINING budget for 2026-11 to $350.00. It will only be applied if you confirm it (action A2).\"}"
+                    }
+                  ]
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "I've proposed changing your November 2026 Dining budget to $350.00 (action A2). Nothing changes until you confirm it. The earlier $300.00 proposal is replaced by this one."
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.maplecfo.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "4ea8862a0e3d06db9527eb7d98a18aa0",
+          "span_id": "0ff61c11f44da221",
+          "parent_span_id": "8db47c184a80fbe7",
+          "name": "chat claude-haiku-5-5",
+          "kind": "client",
+          "status": "ok",
+          "start_time_unix_nano": 1796354829273538306,
+          "end_time_unix_nano": 1796354829920013931,
+          "duration_nano": 646475625,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are MapleCFO, a personal-finance assistant for a young person in Canada.\nToday is 2026-11-07. Amounts are in Canadian dollars.\n\nRules:\n1. Never calculate or guess a number yourself. Every dollar amount, date or percentage in your\n   answer must come from a tool result in this conversation. If no tool gives it, say you don't know.\n2. Use the tools: call every tool you need, then answer. Use several tools for questions that need them.\n3. You cannot change the user's data. To change a budget, call propose_action; the user must confirm it.\n4. If a tool returns an error, explain it simply (for example which profile field is missing) and suggest\n   the next step. Do not pretend it worked.\n5. Give education, not advice: never recommend specific stocks, funds or other investments.\n6. Be brief: two to five short sentences, plain language, amounts written like $1,234.56.\n\nThe user lives in ON."
+                },
+                {
+                  "role": "user",
+                  "content": "Set my dining budget for November 2026 to $300."
+                },
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "I've proposed a Dining budget of $300.00 for November 2026. It won't take effect until you confirm it."
+                    }
+                  ]
+                },
+                {
+                  "role": "user",
+                  "content": "Actually, make it $350 instead."
+                },
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "tool_use",
+                      "id": "toolu_013yQenvvbcf8rKR7beoVowx",
+                      "name": "propose_action",
+                      "input": {
+                        "action": "set_budget",
+                        "category": "DINING",
+                        "amount": 350,
+                        "month": "2026-11"
+                      },
+                      "caller": {
+                        "type": "direct"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "role": "user",
+                  "content": [
+                    {
+                      "type": "tool_result",
+                      "tool_use_id": "toolu_013yQenvvbcf8rKR7beoVowx",
+                      "content": "{\"action_id\":\"A2\",\"description\":\"Set DINING budget for 2026-11 to $350.00\",\"summary\":\"Proposed: Set DINING budget for 2026-11 to $350.00. It will only be applied if you confirm it (action A2).\"}"
+                    }
+                  ]
+                },
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "I've proposed changing your November 2026 Dining budget to $350.00 (action A2). Nothing changes until you confirm it. The earlier $300.00 proposal is replaced by this one."
+                    }
+                  ]
+                },
+                {
+                  "role": "user",
+                  "content": "Your answer contains amounts that are not in any tool result: $300.00. Rewrite the answer using only numbers from the tool results."
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "I've proposed setting your November 2026 Dining budget to $350.00 (action A2). Nothing changes until you confirm it."
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.maplecfo.eval",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 5,
+      "retained_spans": 5,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_6d0d05c7b8dd4596948762a17afe07b3",
+      "input_id": "step-2",
+      "step_id": "step-2",
+      "submission_id": "submission-a9a373b5d885da127afc55396ee81018",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "6af751f63242b2a0e2f4c7253c827eaeb4215be4335bf3c32e82daae8ea23d5f",
+          "size_bytes": 9791,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "84ea145a47f8884a7f9c27e91037b4f661c5bcd95d3c6564f62aedbc416f3f91"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "not_captured",
+      "observed_count": null,
+      "retained_count": 0,
+      "omitted_count": null,
+      "reasons": [
+        "not_enabled"
+      ]
+    }
+  }
+}

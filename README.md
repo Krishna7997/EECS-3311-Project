@@ -231,6 +231,7 @@ docker run --rm -e KUMA_API_KEY -e LLM_API_KEY -e KUMA_MAX_STEPS --mount "type=b
 ```
 Windows PowerShell versions of every command, expected output and where the report is saved are in [`kuma/README.md`](kuma/README.md).
 The 10 official KUMA runs used commit `47201f8`, before the Prompt 5 fix (`6c8c20e`).
+Results, my analysis of each run and the before/after retest: [Stage 3 report](docs/stage3/stage3-report.pdf) and [`docs/stage3/`](docs/stage3/kuma-runs.md).
 
 ## Tech stack
 Java 21 · JavaFX (GUI) · picocli (CLI) · SQLite · Anthropic Claude API · GitHub Actions · JUnit 5 · KUMA
@@ -246,6 +247,6 @@ Java 21 · JavaFX (GUI) · picocli (CLI) · SQLite · Anthropic Claude API · Gi
 |---|---|
 | 1: Design | ✅ Done |
 | 2: Build with AI | ✅ Done: all 19 features built (GUI + CLI). [Stage 2 report](docs/stage2/stage2-report.pdf) · [GUI video](https://youtu.be/VF4bBqEF96I) · [CLI video](https://youtu.be/kkj3KK_1WIg) · [task video](https://youtu.be/auhjH8u_IQE) · [AI collaboration log](docs/stage2/AI_Collaboration_Log.md) |
-| 3: Testing (JUnit + KUMA) | ⏳ |
+| 3: Testing (JUnit + KUMA) | ✅ Done: 330 JUnit tests, 10 official KUMA runs, one fix retested. [Stage 3 report](docs/stage3/stage3-report.pdf) · [KUMA runs and analyses](docs/stage3/kuma-runs.md) · [retest](docs/stage3/retest.md) · [Claude Code log](docs/stage3/claude-code-log.md) · [test map](docs/stage3/test-map.md) · [evidence](docs/stage3/evidence/README.md) |
 
 > *Educational project: MapleCFO provides financial information, not professional financial advice.*

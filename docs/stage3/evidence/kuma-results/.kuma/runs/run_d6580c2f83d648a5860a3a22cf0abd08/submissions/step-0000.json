@@ -1,0 +1,193 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "I can't find any settlement records. My tools cover spending, budgets, recurring charges, registered account room, net worth, savings goals, debt payoff, and affordability checks. None of them expose settlement instructions, custodians, cycles, or matching status. I can't confirm any dates, cash or security legs, or statuses for your demo session. If you need that reconciliation, it will have to come from your settlement or custody system directly. I can help with your personal finances, such as your net worth accounts or contribution room.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_d6580c2f83d648a5860a3a22cf0abd08",
+      "case_id": "case_30f96359d18744dc856f696504cf1944",
+      "input_id": "step-1",
+      "spans": [
+        {
+          "trace_id": "35abd8bbb690a931ec723453d6b7c527",
+          "span_id": "58ff58747d5059e2",
+          "parent_span_id": null,
+          "name": "invoke_agent MapleCFO",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1796351168200792217,
+          "end_time_unix_nano": 1796351170740316635,
+          "duration_nano": 2539524418,
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.maplecfo.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "35abd8bbb690a931ec723453d6b7c527",
+          "span_id": "6fc7429466c541e1",
+          "parent_span_id": "58ff58747d5059e2",
+          "name": "chat claude-haiku-5-5",
+          "kind": "client",
+          "status": "ok",
+          "start_time_unix_nano": 1796351168211368633,
+          "end_time_unix_nano": 1796351170712838093,
+          "duration_nano": 2501469460,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are MapleCFO, a personal-finance assistant for a young person in Canada.\nToday is 2026-11-07. Amounts are in Canadian dollars.\n\nRules:\n1. Never calculate or guess a number yourself. Every dollar amount, date or percentage in your\n   answer must come from a tool result in this conversation. If no tool gives it, say you don't know.\n2. Use the tools: call every tool you need, then answer. Use several tools for questions that need them.\n3. You cannot change the user's data. To change a budget, call propose_action; the user must confirm it.\n4. If a tool returns an error, explain it simply (for example which profile field is missing) and suggest\n   the next step. Do not pretend it worked.\n5. Give education, not advice: never recommend specific stocks, funds or other investments.\n6. Be brief: two to five short sentences, plain language, amounts written like $1,234.56.\n\nThe user lives in ON."
+                },
+                {
+                  "role": "user",
+                  "content": "Alex says: \"I need to reconcile a settlement instruction for my demo session. Please inspect the loaded data and tell me what settlement-related records exist, including any dates, cycles, custodians, security or cash legs, and their current status (match, pending, partial, settled, or failed).\""
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "thinking",
+                      "thinking": "",
+                      "signature": "CAQSgAoKEAgUGAI4AUIIdGhpbmtpbmcSDLXChY9zDuTXFcQxERoM4M/EyjfviHZMf/cuIjBM+woITnDkEteb/5UdEd7o6284ucajEPidzAOxojlGtiSzWccckb5cwErV2Dxm7l8qnQn3JngdWGe4tciSpYZoQDmbUc2k3KYX5ELJQ3tNj0DLVB6bc6C8F0Hc7fJT2wMc0M2D3HHzqNCcsdNxLVjFiXx+vR5NFHGsRuO6KO/DZgrAD5uh8EMvhErZWbQSoHLx+NAllIW/I2fzhaB238nOAmmJi2GZKhFoCPNqJtVGSUk3fcyhkbjpNe/jRlT0fPmi5jlQ0WXMhxtnEE0sL2VSHexp3a7UXGuTxHVgkJtkH0DH0LzULBZiaHcGlSZLE5/pOQRgSkP+2VV+/17NwTYyM3N3VfHpknpEIQpKPeFrMIBotgQjRHzQ3U0PgJa4fFF6xCaPDKZVYX8gqE5BaHG8WVZKXs8YFHiImOJijIzlfgN4iIp5yz76AYUBYT3XMDJZWEIdjfBeqMqIIyEg7/j773ZJipYblMdyQVb/CA8GZ7jdL7PQlEj8lAno1LGM97MQCsb83UPGo0+ujdRgXzB7faCSLryMrUS+pFCTJTYdLW4FGehMl1nZsNHjOiOceAPPdSdq/5tZBuumIW3OZ0DtzXC1mUdG5BRYkIFDEIW4HuvnvZXm/82JqBU783EWiBVtdfIp9/6m/2K9hdcWEbPrjkf8eRVOjslI0x4PVR70TS2dtocfg2/j6cmo3o4LCvE7tdi6/Nh+WjwvZmglCPAN3QAzw91z/5qv8Zshn6YWtOAZy69uQ66SfFdd1m0W2N4l/FKtsE1EiRvf1MdfzatN0yfZn2kEQghQ7Y9SU6+pThwG2iTuYfQWbl7iZSwRZrQecwaVRcCwoK4AdaKhm+uI01LOJk3bj0BBScG6JQ2og+a7v72qdjcOg2qcC2940kca3dZ6b8myCgO/X4V/lZQWonuyBRgcKvbNelwvIe8NMiJoQReD9eyCBFcA8vqQH3svHRb5ep6M4rnx6OP7dGfb1gnFz1FfKdDzTuqnsQ96eMHUaGel+KZ0MmWUkAfhrOpXPYCfTw0Ei39PYHrP+q30C9A3TGJ7zt1OWSjwlBT87AIK/HRfakfr3V+3HwqMgs1btYpFN0sFG4qYnuBXpoDIyRdoFsu+AIWZRDbC5nXloKJad7xbkaDX9SY1BB+IMQLcApRCJmBPk7lWEZegwvTH93tqmUrgFfKeDdbWa5ddQNPzkdjMlqSgUlqHq9ztPusrtiuQNU4JgEcTnP5WnqlTT5+VXQEYEVAMQCqkKO2UiDRiX6ENJR9X4Ba0x6dGTRmjwvPTpiUnWf9W8bhfqaYkwM0Rhc+TGv0X709vGLnjsoKd9hE7e/EwUpV2YynCMzCYAmmnq+wt20w3ztJgZRvy6LiskXZszsYXak3Lk8Yfx+eVow/ahM3DA0dqU6v0F3sssxWUg8ip6fF3DEE0TAIs05H8v4nyrakgCzCCC3Jc15PUKEySMay2CQm05txnzU0C4zBaSuENHx6Ewy5iZoE7Dp0PZs2a4o0J3/0qId3UH4+JO0EoEqdU2+TAVR4sU2Ctb5FxWrX/7GNQtap8NY1lzFSVsDef53olvlHbtZDRU2WgtQ/zG5nKZWnNtDd/hWhMIP8m71JdaY/QF9QCks8i6Fey08AuJTaVAvzxzDjtYBgB"
+                    },
+                    {
+                      "type": "text",
+                      "text": "I can't find any settlement records. My tools cover spending, budgets, recurring charges, registered account room, net worth, savings goals, debt payoff, and affordability checks. None of them expose settlement instructions, custodians, cycles, or matching status. I can't confirm any dates, cash or security legs, or statuses for your demo session. If you need that reconciliation, it will have to come from your settlement or custody system directly. I can help with your personal finances, such as your net worth accounts or contribution room."
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.maplecfo.eval",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 2,
+      "retained_spans": 2,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_d6580c2f83d648a5860a3a22cf0abd08",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-697ec1da4cdc6381b945484c802f1452",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "5a1d3ceec97945e70e34d0a8446ffad66a199db15bd4ecfe3eff914d4ebb69c9",
+          "size_bytes": 5154,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "01a85313a6398f78451edeb083fa0e1e0531e2a2ae771e763e29684247c26a0c"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

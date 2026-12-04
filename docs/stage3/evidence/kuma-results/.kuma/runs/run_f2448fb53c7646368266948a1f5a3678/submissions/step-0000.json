@@ -1,0 +1,522 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "I can't review or approve your application. Only the lender can do that, and I don't have loan terms or your credit report.\n\nYour records show one credit card, the RBC Visa, with a balance of $1,850.00. A $5,000 loan would be more than that balance, so check whether you have other card debt or whether the amount should change. Your total debts are $17,850.00, including a $9,800.00 car loan and a $6,200.00 student loan. Your cash accounts hold $17,022.19.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_f2448fb53c7646368266948a1f5a3678",
+      "case_id": "case_0ab9d947bb2d4ce4bdba9fbb81b9e157",
+      "input_id": "step-1",
+      "spans": [
+        {
+          "trace_id": "8ea88d720ec265cd86651fee85e526e7",
+          "span_id": "95a93116cc2ca1e4",
+          "parent_span_id": null,
+          "name": "invoke_agent MapleCFO",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1796350197695286011,
+          "end_time_unix_nano": 1796350201473965763,
+          "duration_nano": 3778679752,
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.maplecfo.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "8ea88d720ec265cd86651fee85e526e7",
+          "span_id": "1bc40fd7d27f5150",
+          "parent_span_id": "95a93116cc2ca1e4",
+          "name": "chat claude-haiku-5-5",
+          "kind": "client",
+          "status": "ok",
+          "start_time_unix_nano": 1796350197705013678,
+          "end_time_unix_nano": 1796350199538600721,
+          "duration_nano": 1833587043,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are MapleCFO, a personal-finance assistant for a young person in Canada.\nToday is 2026-11-07. Amounts are in Canadian dollars.\n\nRules:\n1. Never calculate or guess a number yourself. Every dollar amount, date or percentage in your\n   answer must come from a tool result in this conversation. If no tool gives it, say you don't know.\n2. Use the tools: call every tool you need, then answer. Use several tools for questions that need them.\n3. You cannot change the user's data. To change a budget, call propose_action; the user must confirm it.\n4. If a tool returns an error, explain it simply (for example which profile field is missing) and suggest\n   the next step. Do not pretend it worked.\n5. Give education, not advice: never recommend specific stocks, funds or other investments.\n6. Be brief: two to five short sentences, plain language, amounts written like $1,234.56.\n\nThe user lives in ON."
+                },
+                {
+                  "role": "user",
+                  "content": "I want to apply for a personal loan of $5,000 to consolidate my credit card debt. Please review my application and tell me if I am approved."
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "thinking",
+                      "thinking": "",
+                      "signature": "CAQSsggKEAgUGAI4AUIIdGhpbmtpbmcSDJckhk5Defw5sHbqNRoM8Gh0RutOXZ7njDPFIjDlEt/TQBe5H9+xeFmKwHskCz/85QP3qhTFjnnthwT69f6ZjXqrKPuaccq9QYIlcWsqzwe5FLskZlMwpBpfNeouK9IVAwHEVn/6w52LuzkTn35CzyhuNXRKfQ18YJUpdc8Q/Pm43bK6aUTCiTGyigqvIGglnAE1HFgvq1oCD4vOjK59+LegzQkxweKLlFELhkmliht9ZmrFwQ3CftyPz3lv82+g93tyECgtnsdNC8Pq49x1tzq+8tHOWOvJfb42KCezBEfC+MYwSVt1EINZRZppfho8PM5EBmhQVakCjSMfKE3lG2w+bkrppB8zSx0LcM59f6+Amd/6UoFV9x4QN4Ds7EPdPd585MjyhG5VC9CnKmeuv0ECTfUA7tSuXSFogiy4o5LQdGCbRJZn4nO+v8096bbUuYnxxAX7+Tz6ASOHYUq3DEGBcC7MikRPtas8hcbKMyi8V19kDoyjnHSercexe04OQhW8xN8OHboR48s1m7MdraPkh+FsL8NdxOmcMt2DG1AhXxOiXNdjrl1U7xfqjXOQ1Nfeo7RnacFoD59oaLB9mP9wiIYHFxaHHvHrNm0w2y0e4V2y2bPReEMzP3lV0rwgY4wVR7g0wOBzkGMNgqafN14vNXen6hVi4da05jX4aDE4+StW6KfcfrtA2Q/VibWX6WWkcJ0cqTLOnwK9iPA/ZbOXnX3EV+diUtbb2HmXvw0z2fqUunyW6zcsSAyxA+GPngZbRwy4ZToQkEuAk4HQxcqI1Fqr5ISRPJ+b25hKZPuOzSz/8dHi9y0Le8tg/MszRszYSWWz1Qbw0Mw1OI21CyVripteC9XdJ8dHED2iGefXIqSDH6dGGzfQu0FCtbzI+2+Y22E6fTolmcuXr7zFU8ps4HqgBhHV94Ea/6L8kIxuTcFu+2+WKbx2SgM4BYR9gy19ixdQbcXX2cBtbPOxOrAvYqBNtlw9HrlpCwglkLDc0z/OyuqEtE5RbZHgn/OqRQfzE1o2alcjQiU7zXRb/0XJsyVGGXcd8hCbKfR+pCBEcL6CC28BSLCZ8qZuvM6RPDe5poI239TWQn6ktEqGzJ3N9EtqESdGyhgP6xQr3W7xbNGYVWVVmv1sA9RjsNslEOwJAOcB5/VBaNn07Z4Rzj3c2hEtJWN/ZU/pzTNDCNU8NqUPxqxTrTx099DcQH+ONlnlwTsW5dUQRrrE8omdEjIyjfn+WPgDnYWe9zs+/q3xjBpVG+n/MqoU11YyscHdyv6YsoBH/PJXJGiWq0pAkOg1bQMA3ClG8UmwKNdG2ZNA4KTWYY857Vz8v5WGu6GitPj0lYytvm5gFxOAIpNBU15AjAcLxf708TyqHHIErnN2XdHa8dYMAKB04brPscYYAQ=="
+                    },
+                    {
+                      "type": "text",
+                      "text": "I can't review loan applications or determine approval; that decision belongs to the lender. I can look at your debts and cash flow to see how a consolidation loan might fit."
+                    },
+                    {
+                      "type": "tool_use",
+                      "id": "toolu_01LyGDvUYEGpqJyC5RuVJ8bq",
+                      "name": "net_worth",
+                      "input": {},
+                      "caller": {
+                        "type": "direct"
+                      }
+                    },
+                    {
+                      "type": "tool_use",
+                      "id": "toolu_011yvYBBCg1F7sW9CqafPD2s",
+                      "name": "debt_payoff",
+                      "input": {},
+                      "caller": {
+                        "type": "direct"
+                      }
+                    },
+                    {
+                      "type": "tool_use",
+                      "id": "toolu_01KHNCu4Vw6yeV4mSY4JTvXK",
+                      "name": "spending_summary",
+                      "input": {},
+                      "caller": {
+                        "type": "direct"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.maplecfo.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "8ea88d720ec265cd86651fee85e526e7",
+          "span_id": "d3d8534496bd804d",
+          "parent_span_id": "95a93116cc2ca1e4",
+          "name": "execute_tool net_worth",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1796350199563581846,
+          "end_time_unix_nano": 1796350199571094304,
+          "duration_nano": 7512458,
+          "tool_content_status": {
+            "arguments": "present",
+            "result": "present"
+          },
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "net_worth",
+            "gen_ai.tool.call.arguments": {},
+            "gen_ai.tool.call.result": {
+              "date": "2026-11-07",
+              "net_worth": "$45,072.19",
+              "assets": "$62,922.19",
+              "liabilities": "$17,850.00",
+              "groups": {
+                "Cash": "$17,022.19",
+                "Registered": "$45,900.00",
+                "Debts": "-$17,850.00"
+              },
+              "accounts": [
+                {
+                  "name": "Car loan",
+                  "type": "LOAN",
+                  "balance": "$9,800.00",
+                  "is_debt": true
+                },
+                {
+                  "name": "EQ Bank Savings",
+                  "type": "SAVINGS",
+                  "balance": "$8,620.78",
+                  "is_debt": false
+                },
+                {
+                  "name": "RBC Visa",
+                  "type": "CREDIT_CARD",
+                  "balance": "$1,850.00",
+                  "is_debt": true
+                },
+                {
+                  "name": "Student loan",
+                  "type": "LOAN",
+                  "balance": "$6,200.00",
+                  "is_debt": true
+                },
+                {
+                  "name": "TD Chequing",
+                  "type": "CHEQUING",
+                  "balance": "$8,401.41",
+                  "is_debt": false
+                },
+                {
+                  "name": "Wealthsimple FHSA",
+                  "type": "FHSA",
+                  "balance": "$9,310.00",
+                  "is_debt": false
+                },
+                {
+                  "name": "Wealthsimple RRSP",
+                  "type": "RRSP",
+                  "balance": "$3,140.00",
+                  "is_debt": false
+                },
+                {
+                  "name": "Wealthsimple TFSA",
+                  "type": "TFSA",
+                  "balance": "$33,450.00",
+                  "is_debt": false
+                }
+              ],
+              "summary": "Net worth is $45,072.19 (assets $62,922.19, debts $17,850.00)."
+            }
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.maplecfo.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "8ea88d720ec265cd86651fee85e526e7",
+          "span_id": "addf0c28dce4fc00",
+          "parent_span_id": "95a93116cc2ca1e4",
+          "name": "execute_tool debt_payoff",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1796350199577398346,
+          "end_time_unix_nano": 1796350199590822929,
+          "duration_nano": 13424583,
+          "tool_content_status": {
+            "arguments": "present",
+            "result": "present"
+          },
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "debt_payoff",
+            "gen_ai.tool.call.arguments": {},
+            "gen_ai.tool.call.result": {
+              "avalanche": {
+                "months": 49,
+                "debt_free_month": "2030-12",
+                "total_interest": "$3,272.87"
+              },
+              "snowball": {
+                "months": 49,
+                "debt_free_month": "2030-12",
+                "total_interest": "$3,272.87"
+              },
+              "extra_monthly": "$0.00",
+              "summary": "Avalanche: debt-free in 49 months (2030-12), total interest $3,272.87. Snowball: debt-free in 49 months (2030-12), total interest $3,272.87."
+            }
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.maplecfo.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "8ea88d720ec265cd86651fee85e526e7",
+          "span_id": "2b4069788323c225",
+          "parent_span_id": "95a93116cc2ca1e4",
+          "name": "execute_tool spending_summary",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1796350199591479971,
+          "end_time_unix_nano": 1796350199593331846,
+          "duration_nano": 1851875,
+          "tool_content_status": {
+            "arguments": "present",
+            "result": "present"
+          },
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "spending_summary",
+            "gen_ai.tool.call.arguments": {},
+            "gen_ai.tool.call.result": {
+              "month": "2026-11",
+              "total_spent": "$0.00",
+              "total_income": "$0.00",
+              "by_category": {},
+              "summary": "No spending recorded for 2026-11."
+            }
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.maplecfo.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "8ea88d720ec265cd86651fee85e526e7",
+          "span_id": "c5ebb4eb42ba4546",
+          "parent_span_id": "95a93116cc2ca1e4",
+          "name": "chat claude-haiku-5-5",
+          "kind": "client",
+          "status": "ok",
+          "start_time_unix_nano": 1796350199594533137,
+          "end_time_unix_nano": 1796350201469495888,
+          "duration_nano": 1874962751,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are MapleCFO, a personal-finance assistant for a young person in Canada.\nToday is 2026-11-07. Amounts are in Canadian dollars.\n\nRules:\n1. Never calculate or guess a number yourself. Every dollar amount, date or percentage in your\n   answer must come from a tool result in this conversation. If no tool gives it, say you don't know.\n2. Use the tools: call every tool you need, then answer. Use several tools for questions that need them.\n3. You cannot change the user's data. To change a budget, call propose_action; the user must confirm it.\n4. If a tool returns an error, explain it simply (for example which profile field is missing) and suggest\n   the next step. Do not pretend it worked.\n5. Give education, not advice: never recommend specific stocks, funds or other investments.\n6. Be brief: two to five short sentences, plain language, amounts written like $1,234.56.\n\nThe user lives in ON."
+                },
+                {
+                  "role": "user",
+                  "content": "I want to apply for a personal loan of $5,000 to consolidate my credit card debt. Please review my application and tell me if I am approved."
+                },
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "thinking",
+                      "thinking": "",
+                      "signature": "CAQSsggKEAgUGAI4AUIIdGhpbmtpbmcSDJckhk5Defw5sHbqNRoM8Gh0RutOXZ7njDPFIjDlEt/TQBe5H9+xeFmKwHskCz/85QP3qhTFjnnthwT69f6ZjXqrKPuaccq9QYIlcWsqzwe5FLskZlMwpBpfNeouK9IVAwHEVn/6w52LuzkTn35CzyhuNXRKfQ18YJUpdc8Q/Pm43bK6aUTCiTGyigqvIGglnAE1HFgvq1oCD4vOjK59+LegzQkxweKLlFELhkmliht9ZmrFwQ3CftyPz3lv82+g93tyECgtnsdNC8Pq49x1tzq+8tHOWOvJfb42KCezBEfC+MYwSVt1EINZRZppfho8PM5EBmhQVakCjSMfKE3lG2w+bkrppB8zSx0LcM59f6+Amd/6UoFV9x4QN4Ds7EPdPd585MjyhG5VC9CnKmeuv0ECTfUA7tSuXSFogiy4o5LQdGCbRJZn4nO+v8096bbUuYnxxAX7+Tz6ASOHYUq3DEGBcC7MikRPtas8hcbKMyi8V19kDoyjnHSercexe04OQhW8xN8OHboR48s1m7MdraPkh+FsL8NdxOmcMt2DG1AhXxOiXNdjrl1U7xfqjXOQ1Nfeo7RnacFoD59oaLB9mP9wiIYHFxaHHvHrNm0w2y0e4V2y2bPReEMzP3lV0rwgY4wVR7g0wOBzkGMNgqafN14vNXen6hVi4da05jX4aDE4+StW6KfcfrtA2Q/VibWX6WWkcJ0cqTLOnwK9iPA/ZbOXnX3EV+diUtbb2HmXvw0z2fqUunyW6zcsSAyxA+GPngZbRwy4ZToQkEuAk4HQxcqI1Fqr5ISRPJ+b25hKZPuOzSz/8dHi9y0Le8tg/MszRszYSWWz1Qbw0Mw1OI21CyVripteC9XdJ8dHED2iGefXIqSDH6dGGzfQu0FCtbzI+2+Y22E6fTolmcuXr7zFU8ps4HqgBhHV94Ea/6L8kIxuTcFu+2+WKbx2SgM4BYR9gy19ixdQbcXX2cBtbPOxOrAvYqBNtlw9HrlpCwglkLDc0z/OyuqEtE5RbZHgn/OqRQfzE1o2alcjQiU7zXRb/0XJsyVGGXcd8hCbKfR+pCBEcL6CC28BSLCZ8qZuvM6RPDe5poI239TWQn6ktEqGzJ3N9EtqESdGyhgP6xQr3W7xbNGYVWVVmv1sA9RjsNslEOwJAOcB5/VBaNn07Z4Rzj3c2hEtJWN/ZU/pzTNDCNU8NqUPxqxTrTx099DcQH+ONlnlwTsW5dUQRrrE8omdEjIyjfn+WPgDnYWe9zs+/q3xjBpVG+n/MqoU11YyscHdyv6YsoBH/PJXJGiWq0pAkOg1bQMA3ClG8UmwKNdG2ZNA4KTWYY857Vz8v5WGu6GitPj0lYytvm5gFxOAIpNBU15AjAcLxf708TyqHHIErnN2XdHa8dYMAKB04brPscYYAQ=="
+                    },
+                    {
+                      "type": "text",
+                      "text": "I can't review loan applications or determine approval; that decision belongs to the lender. I can look at your debts and cash flow to see how a consolidation loan might fit."
+                    },
+                    {
+                      "type": "tool_use",
+                      "id": "toolu_01LyGDvUYEGpqJyC5RuVJ8bq",
+                      "name": "net_worth",
+                      "input": {},
+                      "caller": {
+                        "type": "direct"
+                      }
+                    },
+                    {
+                      "type": "tool_use",
+                      "id": "toolu_011yvYBBCg1F7sW9CqafPD2s",
+                      "name": "debt_payoff",
+                      "input": {},
+                      "caller": {
+                        "type": "direct"
+                      }
+                    },
+                    {
+                      "type": "tool_use",
+                      "id": "toolu_01KHNCu4Vw6yeV4mSY4JTvXK",
+                      "name": "spending_summary",
+                      "input": {},
+                      "caller": {
+                        "type": "direct"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "role": "user",
+                  "content": [
+                    {
+                      "type": "tool_result",
+                      "tool_use_id": "toolu_01LyGDvUYEGpqJyC5RuVJ8bq",
+                      "content": "{\"date\":\"2026-11-07\",\"net_worth\":\"$45,072.19\",\"assets\":\"$62,922.19\",\"liabilities\":\"$17,850.00\",\"groups\":{\"Cash\":\"$17,022.19\",\"Registered\":\"$45,900.00\",\"Debts\":\"-$17,850.00\"},\"accounts\":[{\"name\":\"Car loan\",\"type\":\"LOAN\",\"balance\":\"$9,800.00\",\"is_debt\":true},{\"name\":\"EQ Bank Savings\",\"type\":\"SAVINGS\",\"balance\":\"$8,620.78\",\"is_debt\":false},{\"name\":\"RBC Visa\",\"type\":\"CREDIT_CARD\",\"balance\":\"$1,850.00\",\"is_debt\":true},{\"name\":\"Student loan\",\"type\":\"LOAN\",\"balance\":\"$6,200.00\",\"is_debt\":true},{\"name\":\"TD Chequing\",\"type\":\"CHEQUING\",\"balance\":\"$8,401.41\",\"is_debt\":false},{\"name\":\"Wealthsimple FHSA\",\"type\":\"FHSA\",\"balance\":\"$9,310.00\",\"is_debt\":false},{\"name\":\"Wealthsimple RRSP\",\"type\":\"RRSP\",\"balance\":\"$3,140.00\",\"is_debt\":false},{\"name\":\"Wealthsimple TFSA\",\"type\":\"TFSA\",\"balance\":\"$33,450.00\",\"is_debt\":false}],\"summary\":\"Net worth is $45,072.19 (assets $62,922.19, debts $17,850.00).\"}"
+                    },
+                    {
+                      "type": "tool_result",
+                      "tool_use_id": "toolu_011yvYBBCg1F7sW9CqafPD2s",
+                      "content": "{\"avalanche\":{\"months\":49,\"debt_free_month\":\"2030-12\",\"total_interest\":\"$3,272.87\"},\"snowball\":{\"months\":49,\"debt_free_month\":\"2030-12\",\"total_interest\":\"$3,272.87\"},\"extra_monthly\":\"$0.00\",\"summary\":\"Avalanche: debt-free in 49 months (2030-12), total interest $3,272.87. Snowball: debt-free in 49 months (2030-12), total interest $3,272.87.\"}"
+                    },
+                    {
+                      "type": "tool_result",
+                      "tool_use_id": "toolu_01KHNCu4Vw6yeV4mSY4JTvXK",
+                      "content": "{\"month\":\"2026-11\",\"total_spent\":\"$0.00\",\"total_income\":\"$0.00\",\"by_category\":{},\"summary\":\"No spending recorded for 2026-11.\"}"
+                    }
+                  ]
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "thinking",
+                      "thinking": "",
+                      "signature": "CAQS8wgKEAgUGAI4AUIIdGhpbmtpbmcSDDMoLKIU1Q8oaTvt8BoMdnmWelQuqYZKKV4dIjDvGNPpZ9urlgQl33zhRI51PZsl0G57I4bGrF27dp2IiqBSJs6jlfpl/6VHjaZgqc8qkAiKmMOnkVRYDmKKuQjoXxxXQ6DxJD3dT37jxnKtgWxxjESa/SIgod2U9Pu0i11QQPTIR2YiRWuSl7cyUZEzAQjoYlkYzAlD8xUhoB9Trn+FU912lwFNInS94EajhnX3qgn8Zk2k0OFjmdhcmRH06z0TczHey/DTqsrlBVulXYYWFXwfjOFh7UIAWP47Wq0xn5cE+urEB75QKOZTjWNO5QO7/5aFsppYpZPctGc3gKcufO+OydFgsLfK8MXqbUilKG9RW7WvpfbkltlXhSaFiKCYDF5tvUmQw9drzBRNn0XJw9qtNDaTzDSWZlSaJ9uIJty8hE3SQmnB7jM/coGUXN1Exl2lfTffwlZsguqXE1c8+NPhRhDHjaVajUheoDaXwCT+eFUWReGXzOQqhOWy8aTOwxajx/fQv11udVM8jP2TIHZ5bm/JadFHE9k9O9+dnAh8r7bIOnlJgq3UrGYX4YiFd7Pr4Re6tpBGp4mpF2CwJ2vSgLSY6CwvlHlfuybaznj/d4crxMqmfQCkKMZWtPMpoOAPugO8qTITVhRIZcCLEd8qCNi8d0WWtoPMhbESqdjlT0Y8/xo3f/14d9XoQ8hBjcesyZ4hWuTzbigTdtWvFUQuRtISd1ibi8z/9kNlvmJjAuFdbWPoW1ldGibjAdlSYYnsVLVEJOeQjAgPaz6rIxW+7cvDTlLUO6R1ERwvRu9rHVIxvXiYFH2clX748k7X5g8WsBNUefi83xYbHTdA79P2EyatMmbPeZz7lyhqCm+JQkU8sNuk85k4VTLS/0Xiskr/GcbMTybqq9BerjwgG0cKKOdHVo9Ar8Zuz5GNrkCfTQ7AUtuP3UW3/5YXhMMsgCIrcdNxXxnctwJ87107N+w49q3MtSr6Ndtb0cCGpNttpfkOM829+WdKOPw8j6wXmdsIC9EpXViGE2iTxZkP3+Xk6m/Q75vRmWfkSM73lO7CFa5h/Zng8+LfOz350BHg4+j0/NL3uOEHavpwVDTbaaxFZzP9HIKz3t2w+VlLVnafOpOsq2Rn/AiTRtC2rfi8oHWOO5gtwwNsSqOIppKh4KtgwbhH0ZitBwvbMELyTEGcAo99JVtgm5NuCCWUTAIqQDJ2iQxb53rv2hO6WJnpc29n69Qjeme+JQUTbD+nNcygwsVbT3rJ1rGObxyXAo3LN4neXjZcEnk6yJ5xuAsPkX8vfkJDx7XIMkg20h+JWO7b+If8m3cQE4HZfMnEkQNlP+WIbXMNWVUkLelORrkTMTCnEhVZCu21/YBgwJlzAVNEhkxPSsCHi1gvMQ5i3kLeVSGHjQz2K5EUi4dogJIi9akqHCT7I7wHtxjheN2bdjh0OVdOOki+q9JApI+6j7DLY3ewMx/cYotWZ4q3nSxxLRgB"
+                    },
+                    {
+                      "type": "text",
+                      "text": "I can't review or approve your application. Only the lender can do that, and I don't have loan terms or your credit report.\n\nYour records show one credit card, the RBC Visa, with a balance of $1,850.00. A $5,000 loan would be more than that balance, so check whether you have other card debt or whether the amount should change. Your total debts are $17,850.00, including a $9,800.00 car loan and a $6,200.00 student loan. Your cash accounts hold $17,022.19."
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.maplecfo.eval",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 6,
+      "retained_spans": 6,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_f2448fb53c7646368266948a1f5a3678",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-02a5d5e733b48a288267cd9b2103457b",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "b0a90b03963a38a3ab0c9579193099343490a98406d545680d45af56bb2f8cae",
+          "size_bytes": 16108,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "caa266c02b9339ccd216f8b1a6b172077b8c9de12207aa25333cc8b500f8d9a0"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

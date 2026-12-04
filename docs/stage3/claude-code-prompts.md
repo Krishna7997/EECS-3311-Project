@@ -144,4 +144,79 @@ Now package it for KUMA. The template is in ~/Projects/KUMA-Java/course-demo.
 Summarise every file you changed in course-demo and in the repo.
 ```
 
-(Prompts for the official runs and for fixes come later, after we see the results.)
+---
+
+## Prompt 5: fix the false "self-correction" found by KUMA (do NOT rebuild the Docker image yet)
+
+```
+KUMA runs 1, 4, 6 and 8 found a bug. In run 8 the agent even said "I don't have any tool results in this
+conversation" after proposing A1 and A2. In a later turn the agent "corrects" earlier answers that were right:
+it says it "made up" action A1, or "gave figures without checking", although the trace shows those figures and
+A1 came from tools (run 4 was flagged as a high issue: false statements that block the confirmation workflow).
+Cause: ConversationMemory keeps only user/assistant text; tool calls and results from earlier turns are dropped,
+so the model can no longer see where its earlier numbers came from.
+
+Please fix it in the main checkout, small and testable:
+1. Keep earlier-turn evidence: when a turn is remembered, also keep a compact, size-limited record of the tools
+   that turn used (tool name, arguments, and the result JSON, truncated if long) so the next turn's messages show
+   that earlier figures came from tools. Keep the 10-turn limit. Do not keep secrets.
+2. Pending actions: add the currently pending proposals (id, what they change) to the system prompt each turn,
+   and tell the model that these ids are real and that only the user can apply them by typing `confirm <id>`.
+3. A natural-language confirmation ("confirm the proposal", "yes, apply it") must still NOT apply anything; the
+   answer should name the pending id and tell the user to type `confirm A1` (or `dismiss A1`).
+4. Prompt rule: do not retract or "correct" an earlier figure unless a new tool result contradicts it.
+4b. A new proposal for the same budget (same category and month) replaces the older pending one, and the answer
+   says so (KUMA run 8: "make it $350 instead" left both A1 $300 and A2 $350 pending).
+5. Tests with the mock model: a follow-up turn's request contains the earlier tool result; a pending id appears in
+   the system prompt; "confirm the proposal" leaves the budget unchanged and mentions `confirm A1`; a second proposal for the same budget replaces the first.
+Run mvn test. Do NOT copy the jar into ~/Projects/KUMA-Java/course-demo and do NOT rebuild the Docker image:
+the last official KUMA runs must use the old version. Summarise the change and the test results.
+```
+
+
+---
+
+## Prompt 6: build a separate "fixed" image for the retest (keeps the official image unchanged)
+
+```
+Build the fixed version for a before/after retest, without changing the official evaluation setup:
+1. mvn -q clean package (all tests pass), then sample-data/demo/build-eval-db.sh.
+2. Copy ~/Projects/KUMA-Java/course-demo to ~/Projects/KUMA-Java/course-demo-fixed (skip its results/ and .venv/),
+   then put target/maplecfo.jar there as my-agent.jar and target/eval/demo.db as demo.db.
+3. In course-demo-fixed run: docker build -t java-agent-eval:fixed .
+4. Do not change anything in ~/Projects/KUMA-Java/course-demo and do not rebuild java-agent-eval:course:
+   the remaining official runs must use the old version.
+5. Do not run anything with a real API key. Tell me the commands to run the same preflight inputs against both
+   images (:course = before, :fixed = after), each saving to its own results folder.
+```
+
+---
+
+## Prompt 7: make the KUMA evaluation reproducible from a fresh clone (for the instructor)
+
+```
+The instructor must be able to clone the repo and run the KUMA evaluation without my Mac setup. Add a
+self-contained kuma/ folder to the repo, in the main checkout:
+1. kuma/course/: copy evaluate.py, preflight.py, java_session.py, local_model.py UNCHANGED from
+   ~/Projects/KUMA-Java/course-demo (add kuma/course/README.md saying they are the course-provided KUMA-Java files).
+2. kuma/requirement.md: the exact requirement.md used for the official runs (from course-demo).
+3. kuma/Dockerfile, multi-stage, build context = repo root, so ONE command builds everything on any OS:
+   - stage "build": FROM maven:3.9-eclipse-temurin-21; copy pom.xml, src/ and sample-data/; run
+     mvn -q -DskipTests package, then sample-data/demo/build-eval-db.sh (no key, deterministic);
+   - final stage: the same as course-demo's Dockerfile (eclipse-temurin:21-jre-jammy, python3-venv,
+     kuma-defuzex[otlp]==0.3.10, the course scripts in /lesson, requirement.md + my-agent.jar + demo.db in
+     /workspace, ENV MAPLECFO_EVAL_DB_TEMPLATE=/workspace/demo.db, same OTEL env, CMD python evaluate.py).
+   Build with: docker build -f kuma/Dockerfile -t java-agent-eval:course .
+4. A root .dockerignore as an allowlist (ignore everything, then allow pom.xml, src/, sample-data/, kuma/) so
+   .env, target/, .git, .claude, videos and any .db can never enter the image.
+5. kuma/README.md and a short "Stage 3: KUMA evaluation" section in the main README.md, for macOS/Linux and
+   Windows PowerShell: prerequisites (Docker, an Anthropic key, a KUMA key), the build command, an offline smoke
+   test (docker run with -e MAPLECFO_EVAL_MOCK=1 and PREFLIGHT_INPUTS running python preflight.py), the real-model
+   preflight with -e LLM_API_KEY, and the official run with -e KUMA_API_KEY -e LLM_API_KEY -e KUMA_MAX_STEPS=3.
+   Keys are typed into the terminal only, never into files. Mention that the 10 official runs used commit 47201f8
+   (before the Prompt 5 fix 6c8c20e).
+6. Build the image with that command and run the offline smoke test (MAPLECFO_EVAL_MOCK=1) to prove it works.
+   Do NOT run anything with a real key. Do not change ~/Projects/KUMA-Java.
+7. Run mvn test, then commit (kuma/, .dockerignore, README changes) with a clear message. Do not push yet.
+Summarise the files and paste the smoke-test output.
+```

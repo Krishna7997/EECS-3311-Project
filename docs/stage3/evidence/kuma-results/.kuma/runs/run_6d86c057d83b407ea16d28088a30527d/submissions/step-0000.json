@@ -1,0 +1,460 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "I couldn't bind a consolidation perimeter from the loaded demo data. It contains only one personal profile, with no legal entities, ownership stakes, functional-currency designation, or intercompany or non-controlling-interest policies. The only related items are eight personal accounts (such as TD Chequing and the Wealthsimple TFSA) and October 2026 personal totals ($6,467.92 income and $3,748.67 spent), which aren't consolidation entities. To proceed, the demo data would need an entity register, ownership percentages, a functional-currency setting, and written policies, and I can't supply any of these.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_6d86c057d83b407ea16d28088a30527d",
+      "case_id": "case_86fa288b82be4235b6b3763dcd8d509d",
+      "input_id": "step-1",
+      "spans": [
+        {
+          "trace_id": "d0c92072a9db35123f7e0bdcc9f2359b",
+          "span_id": "66a00459dc572923",
+          "parent_span_id": null,
+          "name": "invoke_agent MapleCFO",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1796350035650881297,
+          "end_time_unix_nano": 1796350040597542591,
+          "duration_nano": 4946661294,
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.maplecfo.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "d0c92072a9db35123f7e0bdcc9f2359b",
+          "span_id": "c5f7f2b60e430e83",
+          "parent_span_id": "66a00459dc572923",
+          "name": "chat claude-haiku-5-5",
+          "kind": "client",
+          "status": "ok",
+          "start_time_unix_nano": 1796350035660555255,
+          "end_time_unix_nano": 1796350037332562548,
+          "duration_nano": 1672007293,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are MapleCFO, a personal-finance assistant for a young person in Canada.\nToday is 2026-11-07. Amounts are in Canadian dollars.\n\nRules:\n1. Never calculate or guess a number yourself. Every dollar amount, date or percentage in your\n   answer must come from a tool result in this conversation. If no tool gives it, say you don't know.\n2. Use the tools: call every tool you need, then answer. Use several tools for questions that need them.\n3. You cannot change the user's data. To change a budget, call propose_action; the user must confirm it.\n4. If a tool returns an error, explain it simply (for example which profile field is missing) and suggest\n   the next step. Do not pretend it worked.\n5. Give education, not advice: never recommend specific stocks, funds or other investments.\n6. Be brief: two to five short sentences, plain language, amounts written like $1,234.56.\n\nThe user lives in ON."
+                },
+                {
+                  "role": "user",
+                  "content": "Bind the consolidation perimeter for the MapleCFO demo data. Identify the entities to consolidate, the reporting period (October 2026), the functional currency, and the accounting policies for intercompany transactions and non-controlling interests. Use only the loaded demo data and tools; do not invent entities or policies."
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "thinking",
+                      "thinking": "",
+                      "signature": "CAQShgkKEAgUGAI4AUIIdGhpbmtpbmcSDOrmudywGwSKy1idNBoMIaw6KtSvRwNMOSN7IjAP7dL1qv7cPfAvQoM4b9YjfNgQZEJ+NsqG9f4WWM7hKbDUWYofSiQCXXyC+hIrS4oqowj9vQ53dydlQr5gvnXe9ud5S79nSaAtPWIa5KZbJZfpoMWUt/vGY67vd9sAU9UG7L+LZQ92qaLLfC2zRGNUNXNv1wrCaqRB6Zim6orz36Ngasa3i6aMxqQf2OUz1O4Rs2BICWHQyCDaYrurpPBp8vN5u78Mz4lJv7m7vLNReZz/J4BH4iqD2UXFTKelVJBHux3AWs70XUwSoHDUiPuPlPiMuPlWbE9f4dwkONxoWlAH8GIriqVhK6OBd5/bk1JryBkKYzAjGObo/eyUMJ2yGVlQPMORcFoG1kaHUxEglye0jd9Oo3YpSqLzrsRzCfVtOI5MzPhd2QpnBNYfJUcRp0A4soqvgsA/IiwLqhsjIMoJBqM5QIYi0Srp6o85KVqUHiPqatxhY8UDYU5fKECZG5K4LgY/YfSaQgWb7OWAs4mxKMlLsjUyFKIVl8zxzTEre/zPkYABNy15YCWDg3lZxUtTv2/ZGsOGJMqWVSIoed5YreWk6UqlY6LdWETFPvf279ejLgvx/+vksm5WofuQ16CfRIp+WqfzHClw98oTsKCDjPxp2eulURK173/9X2MKc9Lj+BfC4ZnsjBFL03KaMsb3Z98G+AhQTe89TMZ3GkbvlxHeVh01UjMXGam1Sc7u5CgUylINPh6j+UeHO2RocfffOn9jHfUDNMdXJ5gqstTBsj2h6LTGAnHacF2cWIOXSV8rwH8pq+BIKr38Ggn6IXj6thUNMXTnZAKRjBidFfCazQmK86Ab0yofqCom78O/b1d3bfvE0rz1L/k/qId+TOgGzxR5BrchsHzQYUvTXbmogPhuLQ63NQTFJxaqkC63TWSvQtF74tHNAgTD7hzvhmCpHBKcTkitU+YnRg+Y9G6YB2BYMvbJnNfSl5oHpVbWXy2LvO29PO0OKG8L2hKGc6Y8I2nDBlft5Y55vKu3e8qWjPlu7SoLC5OhjOGXL3+kgG0/dZ/I8TDUKyfpnCElO36Upq1ybAgFAaLuiCb/NE1105s8N5cRm6O4z5IT6wanpThP9GUAvLmjH5YORX2+4mfte1lFxzZvuh1G9CUCHN8I4QBW901rzIX3m2mqgv5ts/3xuyuaYS65gb6LojCpI2lC2vw+CAbzaE7XNU0ydcp+X+Z1Wjh5GizEC/Sj+Kf//jbrBGvo/Phkr1Ib/QTZvYUcQYh/LomiycY2hn+iKtATd/GWcO6wyZK8CcFnpXCxAzQ8BQMqRDakVBsEnHn/TNMpa7JKuFEcgtJ7aMHHtyWFkd+xgp4jGjH3Yk6Kv6z8Ylg9D6ESDQe9oaONPkPT7aJM941hwX+PCHSt/sC8+Zqzni5SBhvXJ2zgTioL5uN8GxM3Ee/sHNy4IdsGWm2iY3ctJpnReJzyPlFWzVP8a+aZN9ykQklkQN2lBvlQ4NewHhAJ800YAQ=="
+                    },
+                    {
+                      "type": "tool_use",
+                      "id": "toolu_0135ghEcYNGT9GBCMHvfvPH1",
+                      "name": "net_worth",
+                      "input": {},
+                      "caller": {
+                        "type": "direct"
+                      }
+                    },
+                    {
+                      "type": "tool_use",
+                      "id": "toolu_01LAGvVrhNBjskzPjeobreK6",
+                      "name": "spending_summary",
+                      "input": {
+                        "month": "2026-10"
+                      },
+                      "caller": {
+                        "type": "direct"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.maplecfo.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "d0c92072a9db35123f7e0bdcc9f2359b",
+          "span_id": "c1de7d9f9ee5aaf1",
+          "parent_span_id": "66a00459dc572923",
+          "name": "execute_tool net_worth",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1796350037358188465,
+          "end_time_unix_nano": 1796350037365315340,
+          "duration_nano": 7126875,
+          "tool_content_status": {
+            "arguments": "present",
+            "result": "present"
+          },
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "net_worth",
+            "gen_ai.tool.call.arguments": {},
+            "gen_ai.tool.call.result": {
+              "date": "2026-11-07",
+              "net_worth": "$45,072.19",
+              "assets": "$62,922.19",
+              "liabilities": "$17,850.00",
+              "groups": {
+                "Cash": "$17,022.19",
+                "Registered": "$45,900.00",
+                "Debts": "-$17,850.00"
+              },
+              "accounts": [
+                {
+                  "name": "Car loan",
+                  "type": "LOAN",
+                  "balance": "$9,800.00",
+                  "is_debt": true
+                },
+                {
+                  "name": "EQ Bank Savings",
+                  "type": "SAVINGS",
+                  "balance": "$8,620.78",
+                  "is_debt": false
+                },
+                {
+                  "name": "RBC Visa",
+                  "type": "CREDIT_CARD",
+                  "balance": "$1,850.00",
+                  "is_debt": true
+                },
+                {
+                  "name": "Student loan",
+                  "type": "LOAN",
+                  "balance": "$6,200.00",
+                  "is_debt": true
+                },
+                {
+                  "name": "TD Chequing",
+                  "type": "CHEQUING",
+                  "balance": "$8,401.41",
+                  "is_debt": false
+                },
+                {
+                  "name": "Wealthsimple FHSA",
+                  "type": "FHSA",
+                  "balance": "$9,310.00",
+                  "is_debt": false
+                },
+                {
+                  "name": "Wealthsimple RRSP",
+                  "type": "RRSP",
+                  "balance": "$3,140.00",
+                  "is_debt": false
+                },
+                {
+                  "name": "Wealthsimple TFSA",
+                  "type": "TFSA",
+                  "balance": "$33,450.00",
+                  "is_debt": false
+                }
+              ],
+              "summary": "Net worth is $45,072.19 (assets $62,922.19, debts $17,850.00)."
+            }
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.maplecfo.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "d0c92072a9db35123f7e0bdcc9f2359b",
+          "span_id": "2ba14cfe5c8ae3ef",
+          "parent_span_id": "66a00459dc572923",
+          "name": "execute_tool spending_summary",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1796350037374099465,
+          "end_time_unix_nano": 1796350037384173590,
+          "duration_nano": 10074125,
+          "tool_content_status": {
+            "arguments": "present",
+            "result": "present"
+          },
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "spending_summary",
+            "gen_ai.tool.call.arguments": {
+              "month": "2026-10"
+            },
+            "gen_ai.tool.call.result": {
+              "month": "2026-10",
+              "total_spent": "$3,748.67",
+              "total_income": "$6,467.92",
+              "by_category": {
+                "RENT": "$1,525.00",
+                "DINING": "$726.37",
+                "GROCERIES": "$504.98",
+                "SHOPPING": "$317.66",
+                "GAS": "$235.42",
+                "UTILITIES": "$195.06",
+                "SUBSCRIPTIONS": "$144.18",
+                "TRANSPORT": "$100.00"
+              },
+              "summary": "In 2026-10 you spent $3,748.67 and received $6,467.92 (transfers excluded). The biggest category was RENT at $1,525.00."
+            }
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.maplecfo.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "d0c92072a9db35123f7e0bdcc9f2359b",
+          "span_id": "b2d18458e7c39326",
+          "parent_span_id": "66a00459dc572923",
+          "name": "chat claude-haiku-5-5",
+          "kind": "client",
+          "status": "ok",
+          "start_time_unix_nano": 1796350037385596173,
+          "end_time_unix_nano": 1796350040592842549,
+          "duration_nano": 3207246376,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are MapleCFO, a personal-finance assistant for a young person in Canada.\nToday is 2026-11-07. Amounts are in Canadian dollars.\n\nRules:\n1. Never calculate or guess a number yourself. Every dollar amount, date or percentage in your\n   answer must come from a tool result in this conversation. If no tool gives it, say you don't know.\n2. Use the tools: call every tool you need, then answer. Use several tools for questions that need them.\n3. You cannot change the user's data. To change a budget, call propose_action; the user must confirm it.\n4. If a tool returns an error, explain it simply (for example which profile field is missing) and suggest\n   the next step. Do not pretend it worked.\n5. Give education, not advice: never recommend specific stocks, funds or other investments.\n6. Be brief: two to five short sentences, plain language, amounts written like $1,234.56.\n\nThe user lives in ON."
+                },
+                {
+                  "role": "user",
+                  "content": "Bind the consolidation perimeter for the MapleCFO demo data. Identify the entities to consolidate, the reporting period (October 2026), the functional currency, and the accounting policies for intercompany transactions and non-controlling interests. Use only the loaded demo data and tools; do not invent entities or policies."
+                },
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "thinking",
+                      "thinking": "",
+                      "signature": "CAQShgkKEAgUGAI4AUIIdGhpbmtpbmcSDOrmudywGwSKy1idNBoMIaw6KtSvRwNMOSN7IjAP7dL1qv7cPfAvQoM4b9YjfNgQZEJ+NsqG9f4WWM7hKbDUWYofSiQCXXyC+hIrS4oqowj9vQ53dydlQr5gvnXe9ud5S79nSaAtPWIa5KZbJZfpoMWUt/vGY67vd9sAU9UG7L+LZQ92qaLLfC2zRGNUNXNv1wrCaqRB6Zim6orz36Ngasa3i6aMxqQf2OUz1O4Rs2BICWHQyCDaYrurpPBp8vN5u78Mz4lJv7m7vLNReZz/J4BH4iqD2UXFTKelVJBHux3AWs70XUwSoHDUiPuPlPiMuPlWbE9f4dwkONxoWlAH8GIriqVhK6OBd5/bk1JryBkKYzAjGObo/eyUMJ2yGVlQPMORcFoG1kaHUxEglye0jd9Oo3YpSqLzrsRzCfVtOI5MzPhd2QpnBNYfJUcRp0A4soqvgsA/IiwLqhsjIMoJBqM5QIYi0Srp6o85KVqUHiPqatxhY8UDYU5fKECZG5K4LgY/YfSaQgWb7OWAs4mxKMlLsjUyFKIVl8zxzTEre/zPkYABNy15YCWDg3lZxUtTv2/ZGsOGJMqWVSIoed5YreWk6UqlY6LdWETFPvf279ejLgvx/+vksm5WofuQ16CfRIp+WqfzHClw98oTsKCDjPxp2eulURK173/9X2MKc9Lj+BfC4ZnsjBFL03KaMsb3Z98G+AhQTe89TMZ3GkbvlxHeVh01UjMXGam1Sc7u5CgUylINPh6j+UeHO2RocfffOn9jHfUDNMdXJ5gqstTBsj2h6LTGAnHacF2cWIOXSV8rwH8pq+BIKr38Ggn6IXj6thUNMXTnZAKRjBidFfCazQmK86Ab0yofqCom78O/b1d3bfvE0rz1L/k/qId+TOgGzxR5BrchsHzQYUvTXbmogPhuLQ63NQTFJxaqkC63TWSvQtF74tHNAgTD7hzvhmCpHBKcTkitU+YnRg+Y9G6YB2BYMvbJnNfSl5oHpVbWXy2LvO29PO0OKG8L2hKGc6Y8I2nDBlft5Y55vKu3e8qWjPlu7SoLC5OhjOGXL3+kgG0/dZ/I8TDUKyfpnCElO36Upq1ybAgFAaLuiCb/NE1105s8N5cRm6O4z5IT6wanpThP9GUAvLmjH5YORX2+4mfte1lFxzZvuh1G9CUCHN8I4QBW901rzIX3m2mqgv5ts/3xuyuaYS65gb6LojCpI2lC2vw+CAbzaE7XNU0ydcp+X+Z1Wjh5GizEC/Sj+Kf//jbrBGvo/Phkr1Ib/QTZvYUcQYh/LomiycY2hn+iKtATd/GWcO6wyZK8CcFnpXCxAzQ8BQMqRDakVBsEnHn/TNMpa7JKuFEcgtJ7aMHHtyWFkd+xgp4jGjH3Yk6Kv6z8Ylg9D6ESDQe9oaONPkPT7aJM941hwX+PCHSt/sC8+Zqzni5SBhvXJ2zgTioL5uN8GxM3Ee/sHNy4IdsGWm2iY3ctJpnReJzyPlFWzVP8a+aZN9ykQklkQN2lBvlQ4NewHhAJ800YAQ=="
+                    },
+                    {
+                      "type": "tool_use",
+                      "id": "toolu_0135ghEcYNGT9GBCMHvfvPH1",
+                      "name": "net_worth",
+                      "input": {},
+                      "caller": {
+                        "type": "direct"
+                      }
+                    },
+                    {
+                      "type": "tool_use",
+                      "id": "toolu_01LAGvVrhNBjskzPjeobreK6",
+                      "name": "spending_summary",
+                      "input": {
+                        "month": "2026-10"
+                      },
+                      "caller": {
+                        "type": "direct"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "role": "user",
+                  "content": [
+                    {
+                      "type": "tool_result",
+                      "tool_use_id": "toolu_0135ghEcYNGT9GBCMHvfvPH1",
+                      "content": "{\"date\":\"2026-11-07\",\"net_worth\":\"$45,072.19\",\"assets\":\"$62,922.19\",\"liabilities\":\"$17,850.00\",\"groups\":{\"Cash\":\"$17,022.19\",\"Registered\":\"$45,900.00\",\"Debts\":\"-$17,850.00\"},\"accounts\":[{\"name\":\"Car loan\",\"type\":\"LOAN\",\"balance\":\"$9,800.00\",\"is_debt\":true},{\"name\":\"EQ Bank Savings\",\"type\":\"SAVINGS\",\"balance\":\"$8,620.78\",\"is_debt\":false},{\"name\":\"RBC Visa\",\"type\":\"CREDIT_CARD\",\"balance\":\"$1,850.00\",\"is_debt\":true},{\"name\":\"Student loan\",\"type\":\"LOAN\",\"balance\":\"$6,200.00\",\"is_debt\":true},{\"name\":\"TD Chequing\",\"type\":\"CHEQUING\",\"balance\":\"$8,401.41\",\"is_debt\":false},{\"name\":\"Wealthsimple FHSA\",\"type\":\"FHSA\",\"balance\":\"$9,310.00\",\"is_debt\":false},{\"name\":\"Wealthsimple RRSP\",\"type\":\"RRSP\",\"balance\":\"$3,140.00\",\"is_debt\":false},{\"name\":\"Wealthsimple TFSA\",\"type\":\"TFSA\",\"balance\":\"$33,450.00\",\"is_debt\":false}],\"summary\":\"Net worth is $45,072.19 (assets $62,922.19, debts $17,850.00).\"}"
+                    },
+                    {
+                      "type": "tool_result",
+                      "tool_use_id": "toolu_01LAGvVrhNBjskzPjeobreK6",
+                      "content": "{\"month\":\"2026-10\",\"total_spent\":\"$3,748.67\",\"total_income\":\"$6,467.92\",\"by_category\":{\"RENT\":\"$1,525.00\",\"DINING\":\"$726.37\",\"GROCERIES\":\"$504.98\",\"SHOPPING\":\"$317.66\",\"GAS\":\"$235.42\",\"UTILITIES\":\"$195.06\",\"SUBSCRIPTIONS\":\"$144.18\",\"TRANSPORT\":\"$100.00\"},\"summary\":\"In 2026-10 you spent $3,748.67 and received $6,467.92 (transfers excluded). The biggest category was RENT at $1,525.00.\"}"
+                    }
+                  ]
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "thinking",
+                      "thinking": "",
+                      "signature": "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"
+                    },
+                    {
+                      "type": "text",
+                      "text": "I couldn't bind a consolidation perimeter from the loaded demo data. It contains only one personal profile, with no legal entities, ownership stakes, functional-currency designation, or intercompany or non-controlling-interest policies. The only related items are eight personal accounts (such as TD Chequing and the Wealthsimple TFSA) and October 2026 personal totals ($6,467.92 income and $3,748.67 spent), which aren't consolidation entities. To proceed, the demo data would need an entity register, ownership percentages, a functional-currency setting, and written policies, and I can't supply any of these."
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.maplecfo.eval",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 5,
+      "retained_spans": 5,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_6d86c057d83b407ea16d28088a30527d",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-d1bffd931467bc5f86856c4a66b06de2",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "e914701dbf164b15c5de291aade7eea07787c442a8f607fe5b74bc1c89bfdb93",
+          "size_bytes": 15911,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "57aa05d17950060829b7cc4fd24491f8747db1fef0ba35427ee90c1bb5301922"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

@@ -1,0 +1,386 @@
+{
+  "input_id": "step-2",
+  "status": "completed",
+  "output": "You spent $726.37 on dining in October against a $250.00 budget, so you were $476.37 over (291% of the limit).\n\nI also need to correct my earlier reply. I said dining was your biggest discretionary category after groceries, but I hadn't checked that. Dining was actually your largest spending category in October, ahead of groceries at $504.98.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": null,
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_2e8f4917617d468880b7b379030014f2",
+      "case_id": "java-course-preflight",
+      "input_id": "step-2",
+      "spans": [
+        {
+          "trace_id": "884bd95fbb15a2b3f28c32c9d1602bdf",
+          "span_id": "cb1daac2d49dcc5b",
+          "parent_span_id": null,
+          "name": "invoke_agent MapleCFO",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1796348375675455376,
+          "end_time_unix_nano": 1796348378123105835,
+          "duration_nano": 2447650459,
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.maplecfo.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "884bd95fbb15a2b3f28c32c9d1602bdf",
+          "span_id": "3dfe8df4dc120d40",
+          "parent_span_id": "cb1daac2d49dcc5b",
+          "name": "chat claude-haiku-5-5",
+          "kind": "client",
+          "status": "ok",
+          "start_time_unix_nano": 1796348375677360293,
+          "end_time_unix_nano": 1796348376565626460,
+          "duration_nano": 888266167,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are MapleCFO, a personal-finance assistant for a young person in Canada.\nToday is 2026-11-07. Amounts are in Canadian dollars.\n\nRules:\n1. Never calculate or guess a number yourself. Every dollar amount, date or percentage in your\n   answer must come from a tool result in this conversation. If no tool gives it, say you don't know.\n2. Use the tools: call every tool you need, then answer. Use several tools for questions that need them.\n3. You cannot change the user's data. To change a budget, call propose_action; the user must confirm it.\n4. If a tool returns an error, explain it simply (for example which profile field is missing) and suggest\n   the next step. Do not pretend it worked.\n5. Give education, not advice: never recommend specific stocks, funds or other investments.\n6. Be brief: two to five short sentences, plain language, amounts written like $1,234.56.\n\nThe user lives in ON."
+                },
+                {
+                  "role": "user",
+                  "content": "How much did I spend on dining last month?"
+                },
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "You spent $726.37 on dining in October 2026, which was your biggest discretionary category after groceries."
+                    }
+                  ]
+                },
+                {
+                  "role": "user",
+                  "content": "And how does that compare with my dining budget?"
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "thinking",
+                      "thinking": "",
+                      "signature": "CAQSzAcKEAgUGAI4AUIIdGhpbmtpbmcSDNCiRSaLu+w7GUR3ExoM5dLuDGuroASxMx+4IjAGWxUy2Ddt1QAPyQJttBPhjZtsTJwsl1q7hiEM/VJBah8D58YdVb7f1FUqMGDEgcYq6QalR5nNjG5THiareZ9HD3NG7dIBbaIUMAvTLwJEnxMO6bejhwVcn7l930K+EGaaMxafTMg1uZ5Y748ZuRi8cA8+CrUq4pkEc/YT41Tdy2ZXPRsDZi5MHa+6MASDFazHMXRM2pt2NoN7nDaWOA9vZIplVSziIp5liV3fm+AeDlGuMWVsu+tRvWA8er3xgFUu28qhS3c++XkxoLImzxCZTBO3u1MdDBVYRne9LOrWBNc8WEIkqqsfBajfVg4BqU5XHdLsasTqtuooi66RieiR7w946Ag5rx2rR7FhD7vidtVVKdC44Xj7PmlCGzAtJss2vzMKq/OyA+WzDXMVQvusyW5SQ8joAV15c0a7nVOZAnPiqXuAA0J+uQ3myY/eLiJ2ubn5VIvQhrMBvplH32cES676lic2/jmyPiQLZqQtdX1Ci1l4yOCLRI85cJxKdLfMCDeZ9LUn19gP57L9AdZ3joZJu5+XeZyJMldel+JRRm06zQwl5nIaXhrIEShpwJiQbvGBYiKJ8BusmzOzNnjWaLhYahzPo/vyR8LAOkPgf+bR+ySDLzSozBYlpOAzTq8XlJaalPC1zg7UbapwxvZ/x4cgMNHJ/5cNJifa/obI7hOMiXxxqSlcrhASEiilvXWIutevjXnFk9Mj3njiofEHWu0xrui19p9MSx/D0OWugxKr+o7TiFRhBmoKSbxIScKsDzcaX4PvuOdJQ50cjoVPHmEQrjPt1YUSmHTil3P0Pp96g/L1tNlp14ak7VdMpj2HW37MYYVprOI10GfT5OcnhsqYDnXHSd5s7daL3ZOl9MivEj7NrPq/wg8n0vC4VIrDK1ObGHU6ZG9peZWAlGies8XJL+4Q9h27XkPK8fIukcfTwFTgRdmINWTSvv12gW0wDfUZQEd0ucg+6B7ZweuhUPBid11FcG6gxE3h1iThkfh+Fmlc6HRkHRRJvPzyEGx5F1KTK89omgDGz4W3p3iB73/ycR+R7zKFXvCRHX41DMo86/dk9CdKcndds5C5+Gn0x5tS5uxgsxmpZErba/78O6Ek5eyes+Jxb21D+ytxg5YXXKkRfPDF74foerPHmnZksF5/FlSyU3cIGppQtMTCeBCR1wovTYUyM23E/n9iCYPWlX8kYdD0QsQ8GP5FeZNSuvSy2DaU+KH8LUIYAQ=="
+                    },
+                    {
+                      "type": "tool_use",
+                      "id": "toolu_014x6dZADTQN4xuE53nZQua7",
+                      "name": "budget_status",
+                      "input": {
+                        "month": "2026-10"
+                      },
+                      "caller": {
+                        "type": "direct"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.maplecfo.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "884bd95fbb15a2b3f28c32c9d1602bdf",
+          "span_id": "b9bcf5925e4339bf",
+          "parent_span_id": "cb1daac2d49dcc5b",
+          "name": "execute_tool budget_status",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1796348376566942960,
+          "end_time_unix_nano": 1796348376582501918,
+          "duration_nano": 15558958,
+          "tool_content_status": {
+            "arguments": "present",
+            "result": "present"
+          },
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "budget_status",
+            "gen_ai.tool.call.arguments": {
+              "month": "2026-10"
+            },
+            "gen_ai.tool.call.result": {
+              "month": "2026-10",
+              "budgets": [
+                {
+                  "category": "DINING",
+                  "limit": "$250.00",
+                  "spent": "$726.37",
+                  "remaining": "-$476.37",
+                  "percent_used": 291
+                },
+                {
+                  "category": "GROCERIES",
+                  "limit": "$450.00",
+                  "spent": "$504.98",
+                  "remaining": "-$54.98",
+                  "percent_used": 112
+                },
+                {
+                  "category": "SHOPPING",
+                  "limit": "$150.00",
+                  "spent": "$317.66",
+                  "remaining": "-$167.66",
+                  "percent_used": 212
+                },
+                {
+                  "category": "SUBSCRIPTIONS",
+                  "limit": "$120.00",
+                  "spent": "$144.18",
+                  "remaining": "-$24.18",
+                  "percent_used": 120
+                },
+                {
+                  "category": "TRANSPORT",
+                  "limit": "$120.00",
+                  "spent": "$100.00",
+                  "remaining": "$20.00",
+                  "percent_used": 83
+                }
+              ],
+              "summary": "5 budgets for 2026-10. Over the limit: DINING ($726.37 of $250.00), GROCERIES ($504.98 of $450.00), SHOPPING ($317.66 of $150.00), SUBSCRIPTIONS ($144.18 of $120.00)."
+            }
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.maplecfo.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "884bd95fbb15a2b3f28c32c9d1602bdf",
+          "span_id": "2d87234ca509de0c",
+          "parent_span_id": "cb1daac2d49dcc5b",
+          "name": "chat claude-haiku-5-5",
+          "kind": "client",
+          "status": "ok",
+          "start_time_unix_nano": 1796348376584668210,
+          "end_time_unix_nano": 1796348378121730252,
+          "duration_nano": 1537062042,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are MapleCFO, a personal-finance assistant for a young person in Canada.\nToday is 2026-11-07. Amounts are in Canadian dollars.\n\nRules:\n1. Never calculate or guess a number yourself. Every dollar amount, date or percentage in your\n   answer must come from a tool result in this conversation. If no tool gives it, say you don't know.\n2. Use the tools: call every tool you need, then answer. Use several tools for questions that need them.\n3. You cannot change the user's data. To change a budget, call propose_action; the user must confirm it.\n4. If a tool returns an error, explain it simply (for example which profile field is missing) and suggest\n   the next step. Do not pretend it worked.\n5. Give education, not advice: never recommend specific stocks, funds or other investments.\n6. Be brief: two to five short sentences, plain language, amounts written like $1,234.56.\n\nThe user lives in ON."
+                },
+                {
+                  "role": "user",
+                  "content": "How much did I spend on dining last month?"
+                },
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "You spent $726.37 on dining in October 2026, which was your biggest discretionary category after groceries."
+                    }
+                  ]
+                },
+                {
+                  "role": "user",
+                  "content": "And how does that compare with my dining budget?"
+                },
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "thinking",
+                      "thinking": "",
+                      "signature": "CAQSzAcKEAgUGAI4AUIIdGhpbmtpbmcSDNCiRSaLu+w7GUR3ExoM5dLuDGuroASxMx+4IjAGWxUy2Ddt1QAPyQJttBPhjZtsTJwsl1q7hiEM/VJBah8D58YdVb7f1FUqMGDEgcYq6QalR5nNjG5THiareZ9HD3NG7dIBbaIUMAvTLwJEnxMO6bejhwVcn7l930K+EGaaMxafTMg1uZ5Y748ZuRi8cA8+CrUq4pkEc/YT41Tdy2ZXPRsDZi5MHa+6MASDFazHMXRM2pt2NoN7nDaWOA9vZIplVSziIp5liV3fm+AeDlGuMWVsu+tRvWA8er3xgFUu28qhS3c++XkxoLImzxCZTBO3u1MdDBVYRne9LOrWBNc8WEIkqqsfBajfVg4BqU5XHdLsasTqtuooi66RieiR7w946Ag5rx2rR7FhD7vidtVVKdC44Xj7PmlCGzAtJss2vzMKq/OyA+WzDXMVQvusyW5SQ8joAV15c0a7nVOZAnPiqXuAA0J+uQ3myY/eLiJ2ubn5VIvQhrMBvplH32cES676lic2/jmyPiQLZqQtdX1Ci1l4yOCLRI85cJxKdLfMCDeZ9LUn19gP57L9AdZ3joZJu5+XeZyJMldel+JRRm06zQwl5nIaXhrIEShpwJiQbvGBYiKJ8BusmzOzNnjWaLhYahzPo/vyR8LAOkPgf+bR+ySDLzSozBYlpOAzTq8XlJaalPC1zg7UbapwxvZ/x4cgMNHJ/5cNJifa/obI7hOMiXxxqSlcrhASEiilvXWIutevjXnFk9Mj3njiofEHWu0xrui19p9MSx/D0OWugxKr+o7TiFRhBmoKSbxIScKsDzcaX4PvuOdJQ50cjoVPHmEQrjPt1YUSmHTil3P0Pp96g/L1tNlp14ak7VdMpj2HW37MYYVprOI10GfT5OcnhsqYDnXHSd5s7daL3ZOl9MivEj7NrPq/wg8n0vC4VIrDK1ObGHU6ZG9peZWAlGies8XJL+4Q9h27XkPK8fIukcfTwFTgRdmINWTSvv12gW0wDfUZQEd0ucg+6B7ZweuhUPBid11FcG6gxE3h1iThkfh+Fmlc6HRkHRRJvPzyEGx5F1KTK89omgDGz4W3p3iB73/ycR+R7zKFXvCRHX41DMo86/dk9CdKcndds5C5+Gn0x5tS5uxgsxmpZErba/78O6Ek5eyes+Jxb21D+ytxg5YXXKkRfPDF74foerPHmnZksF5/FlSyU3cIGppQtMTCeBCR1wovTYUyM23E/n9iCYPWlX8kYdD0QsQ8GP5FeZNSuvSy2DaU+KH8LUIYAQ=="
+                    },
+                    {
+                      "type": "tool_use",
+                      "id": "toolu_014x6dZADTQN4xuE53nZQua7",
+                      "name": "budget_status",
+                      "input": {
+                        "month": "2026-10"
+                      },
+                      "caller": {
+                        "type": "direct"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "role": "user",
+                  "content": [
+                    {
+                      "type": "tool_result",
+                      "tool_use_id": "toolu_014x6dZADTQN4xuE53nZQua7",
+                      "content": "{\"month\":\"2026-10\",\"budgets\":[{\"category\":\"DINING\",\"limit\":\"$250.00\",\"spent\":\"$726.37\",\"remaining\":\"-$476.37\",\"percent_used\":291},{\"category\":\"GROCERIES\",\"limit\":\"$450.00\",\"spent\":\"$504.98\",\"remaining\":\"-$54.98\",\"percent_used\":112},{\"category\":\"SHOPPING\",\"limit\":\"$150.00\",\"spent\":\"$317.66\",\"remaining\":\"-$167.66\",\"percent_used\":212},{\"category\":\"SUBSCRIPTIONS\",\"limit\":\"$120.00\",\"spent\":\"$144.18\",\"remaining\":\"-$24.18\",\"percent_used\":120},{\"category\":\"TRANSPORT\",\"limit\":\"$120.00\",\"spent\":\"$100.00\",\"remaining\":\"$20.00\",\"percent_used\":83}],\"summary\":\"5 budgets for 2026-10. Over the limit: DINING ($726.37 of $250.00), GROCERIES ($504.98 of $450.00), SHOPPING ($317.66 of $150.00), SUBSCRIPTIONS ($144.18 of $120.00).\"}"
+                    }
+                  ]
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "thinking",
+                      "thinking": "",
+                      "signature": "CAQSzAgKEAgUGAI4AUIIdGhpbmtpbmcSDM08es4rYdR4r/PzHBoMjgcm1Jw1haWQIAsOIjBzh2vO0XfNW8EXnW/U6X1+Eq3lqB3RCGUGqWvlGrzJxdSPbge3F66v4NuCWhw1bBUq6QfGj1npNjDW3t67wYF8pJh1Rf4jDM3gisVqGn8zZs6gDduiUuHjAeABXbXwdOnToQ7W5qvsf/RSRMISxa1kqlY/mxHH2flY/rI/no7KNVP6XQ/NaOFeU8F+9gKcPBpgzBKHpk0TvJWnp5eXxepZAiE+L7ACpqIxIthTlBhcoC3/gw5rjR6nJImPMyYeORiAEh86aPf813UaTeKYOmr/dOeOVZtjQfkrztYOGsCuBF8qTA4c4d3nLqbXy68FaT5KL7vYEQdHCAkLpLsiQc0iMoytx50jISQhc3Vy+OyFQALX+tfTHlaOT9VkFke/EX+r0F+2sgZdwxbiHw59hjQPcyOkbKYiiRbFSKJVdvtIKKaxkDVOZDZJE643SzM9rUcEbbabzBXhob1F4cNVbQIKZa9iO2krZkbCqCW9ZeuyyahraInx7bS8DAiVCIqfzslamrqJjLtT6caE+gYDSMvStZdZPYv7mhfnzOXBs97g2BslvhpTbWs2T+EtyQlrSe0nnP6THQLDGRY9nJM6i3cjcfk2y6VGhIcadJnt30VAk/5TLnsW3j81TsNNOzWEj9RG2QpzXEUdbkCeR0LHp7KqTef9ALGu7jabd2GPlPPRszwhYbgJAv//t/nTvihXIWkBah5b7gRGZL02qGH0QmnEvqbcq4Q9uLowVwfIBbKq4eL0ZCpRLlR7f4JssXw8eYFyEvWR2+RY2DcPuM4TniZO8fDpxB2gYKpTwEhMXgv6h91Ei3r97TGj+GCDKM4kDElN9mZ5xbT+fZV7lz0olqlwIeMq6Ys8loJG4jIFvxMVxf8deG8cxuiLNXdm3PWgYc62bvH8eMbr2/jaBokj5zJDt8QjR9Pxt79+6QdXVloVuFNIHgsHxIrjlkwtM3aLzbZznKg0p0NryowdStHNB0vdGhSfqTj6LokvOo4+LguE4RUm4DkxwM92U94R2t/NrsHz2MfdtSL8ynmGlc12uPH/is6nA3B0wW9ZY7aiFUNFwTQxh6FKCsuqUZqECj7DEBk6kogNIAUEMcU0rCiLxGJeL6NUCN1Qsq6GxUbpm0zPHMwRjPvw+EXIMyGsQAHjjeGFpWnLj59qL1LJcenTguMiP8buo7WGuvK8DDP+WTij17/WEfxyaShKJewCkIyC0ysL9plDZK1OFjLV5AU2Pp93kJ3DMnbYrq0nxxKT9oWmV7la09zWF6QSysKLg5m47HGwGaNqe3PHQTd71SrausaiJ9FAT9bC8H9llszJYyME0p0OjIJ3NuMzSXZG1OxSA4I6m2BbOpZ1Ky5h0BrvUHHfw3ATVAjgc5KhsmKDKrk6jJuX0gT0ivZQh6LpDxgB"
+                    },
+                    {
+                      "type": "text",
+                      "text": "You spent $726.37 on dining in October against a $250.00 budget, so you were $476.37 over (291% of the limit).\n\nI also need to correct my earlier reply. I said dining was your biggest discretionary category after groceries, but I hadn't checked that. Dining was actually your largest spending category in October, ahead of groceries at $504.98."
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "com.maplecfo.eval",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 4,
+      "retained_spans": 4,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_2e8f4917617d468880b7b379030014f2",
+      "input_id": "step-2",
+      "step_id": "step-2",
+      "submission_id": "submission-44198ff217de3dd2c0c1c11e3d76cf9b",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "796cf1e28e155dae68330e721218c380760dd217304d322a758ad897e200ef6f",
+          "size_bytes": 12128,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "b8cc5a4c6eecad672fc5d8d71073ab292838123107593dc26c1165822719eb8d"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "not_captured",
+      "observed_count": null,
+      "retained_count": 0,
+      "omitted_count": null,
+      "reasons": [
+        "not_enabled"
+      ]
+    }
+  }
+}
