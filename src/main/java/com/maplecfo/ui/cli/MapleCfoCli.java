@@ -111,6 +111,11 @@ public class MapleCfoCli implements Callable<Integer> {
     private boolean confirmHintShown;
 
     public static void main(String[] args) {
+        // KUMA evaluation (hidden): a JSON-lines protocol on stdin/stdout, not a picocli command
+        if (args.length == 1 && args[0].equals("--eval-session")) {
+            com.maplecfo.eval.EvalSession.main(args);
+            return;
+        }
         CommandLine cl = newCommandLine(new MapleCfoCli());
         int code = cl.execute(args);
         cl.getOut().flush();
