@@ -12,9 +12,11 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 DEMO=sample-data/demo
 JAR=target/maplecfo.jar
-export MAPLECFO_DB="$HOME/.maplecfo/demo.db"
+# MAPLECFO_DEMO_DB / MAPLECFO_DEMO_INBOX are only for build-eval-db.sh; MAPLECFO_DB is ignored on purpose,
+# so the demo can never be loaded into your own database.
+export MAPLECFO_DB="${MAPLECFO_DEMO_DB:-$HOME/.maplecfo/demo.db}"
 unset MAPLECFO_INBOX
-INBOX="$HOME/.maplecfo/demo-inbox"
+INBOX="${MAPLECFO_DEMO_INBOX:-$HOME/.maplecfo/demo-inbox}"
 
 [ -f "$JAR" ] || mvn -q -DskipTests package
 if [ -f "$MAPLECFO_DB" ]; then
