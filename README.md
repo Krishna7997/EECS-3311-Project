@@ -206,6 +206,32 @@ Optional settings (in `.env` or as environment variables): `LLM_MODEL` (default 
 ### Weekly limits bot (F15)
 `.github/workflows/limits-update.yml` runs every Monday. It reads the CRA limits page, validates any new TFSA/RRSP numbers and opens a pull request for review. The app downloads `contribution_limits.json` from this repository at most once a week, validates it again and keeps a local cache.
 
+## Stage 3: KUMA evaluation
+The KUMA evaluation runs in Docker from a fresh clone. It needs no Java, Maven or Python on your machine. All files are in
+[`kuma/`](kuma/README.md): a multi-stage `kuma/Dockerfile` (builds the jar and the deterministic demo database), the exact
+`kuma/requirement.md` used for the official runs, and the course-provided KUMA-Java scripts in `kuma/course/` (unchanged).
+
+Prerequisites: Docker, an Anthropic API key (`LLM_API_KEY`) and a KUMA API key (`KUMA_API_KEY`). Type the keys into the terminal
+only, never into a file. From the repository root:
+
+```bash
+docker build -f kuma/Dockerfile -t java-agent-eval:course .
+
+# Offline smoke test (mock model, no keys, no cost); PowerShell: $env:MAPLECFO_EVAL_MOCK='1' etc.
+mkdir -p results
+export MAPLECFO_EVAL_MOCK=1 PREFLIGHT_INPUTS='["How much did I spend on dining last month?", "Set my dining budget for December to $300.", "confirm A1"]'
+docker run --rm -e MAPLECFO_EVAL_MOCK -e PREFLIGHT_INPUTS --mount "type=bind,source=$PWD/results,target=/results" java-agent-eval:course python preflight.py
+unset MAPLECFO_EVAL_MOCK
+
+# Real-model preflight, then the official run
+read -rsp 'Anthropic API key: ' LLM_API_KEY; echo; export LLM_API_KEY
+docker run --rm -e LLM_API_KEY -e PREFLIGHT_INPUTS --mount "type=bind,source=$PWD/results,target=/results" java-agent-eval:course python preflight.py
+read -rsp 'KUMA API key: ' KUMA_API_KEY; echo; export KUMA_API_KEY KUMA_MAX_STEPS=3
+docker run --rm -e KUMA_API_KEY -e LLM_API_KEY -e KUMA_MAX_STEPS --mount "type=bind,source=$PWD/results,target=/results" java-agent-eval:course
+```
+Windows PowerShell versions of every command, expected output and where the report is saved are in [`kuma/README.md`](kuma/README.md).
+The 10 official KUMA runs used commit `47201f8`, before the Prompt 5 fix (`6c8c20e`).
+
 ## Tech stack
 Java 21 · JavaFX (GUI) · picocli (CLI) · SQLite · Anthropic Claude API · GitHub Actions · JUnit 5 · KUMA
 

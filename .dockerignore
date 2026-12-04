@@ -1,0 +1,15 @@
+# Allowlist for the KUMA image (docker build -f kuma/Dockerfile .): ignore everything, then allow only
+# what the build needs. .env, target/, .git, .claude, videos/ and any database can never enter the image.
+*
+!pom.xml
+!src/
+!sample-data/
+!kuma/
+
+# Never send these, even from inside an allowed folder.
+**/.env
+**/.env.*
+**/*.db
+**/*.db-*
+**/target/
+**/.DS_Store
