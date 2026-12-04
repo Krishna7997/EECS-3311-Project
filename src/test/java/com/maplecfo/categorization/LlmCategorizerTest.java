@@ -38,14 +38,14 @@ class LlmCategorizerTest {
         CategorizationService s = new CategorizationService(RuleBasedCategorizer.withDefaultRules(),
                 List.of(new LlmCategorizer(llm, new PromptBuilder())));
         Transaction known = tx("STARBUCKS #12");
-        Transaction a = tx("QUICK MART 0091");
-        Transaction b = tx("QUICK MART 0091");
+        Transaction a = tx("NORTHERN GIFT HUT 0091");
+        Transaction b = tx("NORTHERN GIFT HUT 0091");
         s.categorizeAll(List.of(known, a, b));
         assertEquals(CategorySource.RULE, known.getCategorySource());
         assertEquals(Category.SHOPPING, a.getCategory());
         assertEquals(CategorySource.AI, b.getCategorySource());
         assertEquals(1, llm.received.size(), "one call for one merchant");
-        assertTrue(llm.received.get(0).get(1).content().contains("QUICK MART"));
+        assertTrue(llm.received.get(0).get(1).content().contains("NORTHERN GIFT HUT"));
     }
 
     @Test

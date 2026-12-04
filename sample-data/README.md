@@ -42,4 +42,4 @@ What each feature should find (checked by `DemoDatasetTest`):
 - **F05:** Netflix ($16.99 → $18.99), Rogers ($75 → $82), Spotify ($11.99 → $12.99) and rent show "price went up". Hydro, Enbridge and the card payment show "variable amount". Presto is weekly. Disney+ (cancelled in April 2026) is not listed.
 - **F04 / F12:** October 2026 dining is far over its $250 budget (Uber Eats spike).
 - **F14:** the RRSP estimate for 2026 uses 12 months of 2025 pay ($54,080 → $9,734.40); for 2027 it scales 10 months of 2026 pay.
-- **F02:** shops the rules do not know (Hakka Legend, Kensington Bakery, Quick Mart, LCBO, Cineplex, loan payments, interest) are categorised by the AI with a key, or wait in the review list in demo mode.
+- **F02:** every demo shop is categorised by the rules, including Hakka Legend, Kensington Bakery, Quick Mart, LCBO, Cineplex, the loan payments and interest (rules added for the deterministic evaluation database), so the review list starts empty. Shops the rules do not know are categorised by the AI with a key, or wait in the review list in demo mode.

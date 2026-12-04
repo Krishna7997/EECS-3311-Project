@@ -15,10 +15,10 @@ final class DefaultRules {
     private static final Map<Category, List<String>> KEYWORDS = Map.ofEntries(
             Map.entry(Category.GROCERIES, List.of("loblaws", "no frills", "nofrills", "metro", "sobeys", "freshco",
                     "food basics", "farm boy", "t t supermarket", "costco", "fortinos", "zehrs", "real canadian superstore",
-                    "longos", "save on foods", "iga")),
+                    "longos", "save on foods", "iga", "lcbo", "quick mart")),
             Map.entry(Category.DINING, List.of("tim hortons", "starbucks", "mcdonald s", "mcdonalds", "uber eats",
                     "ubereats", "doordash", "skipthedishes", "skip the dishes", "subway", "a w", "pizza", "chipotle",
-                    "harvey s", "second cup", "restaurant", "cafe")),
+                    "harvey s", "second cup", "restaurant", "cafe", "kensington bakery", "hakka legend")),
             Map.entry(Category.TRANSPORT, List.of("presto", "ttc", "go transit", "uber", "lyft", "stm", "translink",
                     "oc transpo", "via rail", "parking", "green p")),
             Map.entry(Category.GAS, List.of("petro canada", "esso", "shell", "pioneer", "ultramar", "husky", "chevron")),
@@ -32,9 +32,11 @@ final class DefaultRules {
             Map.entry(Category.TRAVEL, List.of("air canada", "westjet", "porter", "airbnb", "expedia", "booking com",
                     "hotel", "flair")),
             Map.entry(Category.INCOME, List.of("payroll", "salary", "direct deposit", "pay deposit", "cra deposit",
-                    "gst credit", "osap")),
+                    "gst credit", "osap", "interest paid")),
             Map.entry(Category.TRANSFER, List.of("e transfer", "etransfer", "interac", "transfer to", "transfer from",
-                    "tfsa contribution", "rrsp contribution", "tfsa", "rrsp", "fhsa", "credit card payment", "payment thank you")));
+                    "tfsa contribution", "rrsp contribution", "tfsa", "rrsp", "fhsa", "credit card payment", "payment thank you",
+                    "td auto finance", "nslsc", "student loan pmt")),
+            Map.entry(Category.OTHER, List.of("cineplex")));
 
     static List<CategoryRule> canadian() {
         List<CategoryRule> rules = new ArrayList<>();

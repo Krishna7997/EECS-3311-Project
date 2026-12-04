@@ -14,7 +14,8 @@ import java.util.TreeMap;
 /**
  * F14 RRSP room estimate for users who do not have their CRA notice handy:
  * min(18% x last year's income, that year's RRSP dollar limit).
- * Income is taken from INCOME deposits; when only part of the year is imported it is scaled to 12 months.
+ * Income is taken from INCOME deposits, except bank interest (not earned income for RRSP room);
+ * when only part of the year is imported it is scaled to 12 months.
  * Pay deposits are after tax, so this is a cautious (low) estimate the user must confirm.
  */
 public class RrspRoomEstimator {
@@ -52,7 +53,8 @@ public class RrspRoomEstimator {
         Money income = Money.zero();
         Set<YearMonth> months = new java.util.HashSet<>();
         for (Transaction t : txService.findAll()) {
-            if (t.getDate().getYear() == incomeYear && t.getCategory() == Category.INCOME && !t.isExpense()) {
+            if (t.getDate().getYear() == incomeYear && t.getCategory() == Category.INCOME && !t.isExpense()
+                    && !isInterest(t)) {
                 income = income.plus(t.getAmount());
                 months.add(YearMonth.from(t.getDate()));
             }
@@ -71,6 +73,12 @@ public class RrspRoomEstimator {
                 + ". Pay deposits are after tax, so your real room is likely higher; confirm with "
                 + "your CRA Notice of Assessment.";
         return new Estimate(Status.ESTIMATED, year, annual, months.size(), yearlyMax, est, how);
+    }
+
+    /** "INTEREST PAID" deposits are investment income, which does not create RRSP room. */
+    static boolean isInterest(Transaction t) {
+        String text = " " + Transaction.normalise(t.getDescription() + " " + t.getMerchant()) + " ";
+        return text.contains(" interest ");
     }
 
 }
