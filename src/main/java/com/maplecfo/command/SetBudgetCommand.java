@@ -32,6 +32,11 @@ public class SetBudgetCommand implements UndoableCommand {
         }
     }
 
+    /** The budget this command sets. */
+    public Budget budget() {
+        return newBudget;
+    }
+
     @Override
     public String describe() {
         return "Set " + newBudget.category() + " budget for " + newBudget.month() + " to " + newBudget.limit();

@@ -47,6 +47,41 @@ class AgentPartsTest {
         assertThrows(IllegalArgumentException.class, () -> m.add(ChatMessage.toolResult("x", "{}", false)));
     }
 
+    @Test
+    void memoryKeepsACompactSecretFreeToolRecordPerTurn() throws Exception {
+        ObjectMapper json = new ObjectMapper();
+        ConversationMemory m = new ConversationMemory(10);
+        String longResult = "{\"summary\":\"" + "x".repeat(5000) + "\",\"api_key\":\"sk-123\"}";
+        m.addTurn("q1", List.of(
+                new ConversationMemory.ToolRecord("budget_status",
+                        json.readTree("{\"month\":\"2026-11\",\"token\":\"abc\"}"), longResult, false)), "a1");
+
+        List<ChatMessage> all = m.all();
+        assertEquals(4, all.size(), "question, tool call, tool result, answer");
+        ChatMessage call = all.get(1);
+        assertEquals("budget_status", call.toolCalls().get(0).name());
+        assertFalse(call.toolCalls().get(0).arguments().has("token"), "secrets are not kept");
+        assertEquals("2026-11", call.toolCalls().get(0).arguments().get("month").asText());
+        ChatMessage result = all.get(2);
+        assertEquals(call.toolCalls().get(0).id(), result.toolCallId());
+        assertFalse(result.content().contains("sk-123"), "secrets are not kept");
+        assertTrue(result.content().length() < ConversationMemory.MAX_RESULT_CHARS + 60, "long results are cut");
+        assertTrue(result.content().contains("truncated"));
+        assertEquals(List.of(result.content()), m.toolEvidence());
+    }
+
+    @Test
+    void memoryLimitCountsTurnsNotMessages() throws Exception {
+        ConversationMemory m = new ConversationMemory(10);
+        for (int i = 1; i <= 12; i++) {
+            m.addTurn("q" + i, List.of(new ConversationMemory.ToolRecord("budget_status",
+                    new ObjectMapper().createObjectNode(), "{\"n\":" + i + "}", false)), "a" + i);
+        }
+        assertEquals(40, m.size(), "10 turns of 4 messages");
+        assertEquals("q3", m.all().get(0).content());
+        assertEquals(ChatMessage.Role.USER, m.all().get(0).role());
+    }
+
     /** A tiny tool to check the Template Method's validation. */
     static class EchoTool extends AbstractFinanceTool {
         int runs;

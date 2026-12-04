@@ -179,4 +179,137 @@ class CfoAgentTest {
         assertTrue(check.answer().contains("over your room"), check.answer());
         assertTrue(f.getLlm().isMock());
     }
+
+    // ------------------------------------------------------------ KUMA runs 1, 4, 6, 8: earlier-turn evidence
+
+    private static ChatMessage systemOf(List<ChatMessage> request) {
+        assertEquals(ChatMessage.Role.SYSTEM, request.get(0).role());
+        return request.get(0);
+    }
+
+    @Test
+    void followUpTurnStillSeesTheEarlierToolCallAndResult() throws Exception {
+        MockLlmClient llm = MockLlmClient.scripted(
+                LlmResponse.tools(List.of(call("t1", "contribution_room", "{\"account\":\"TFSA\"}"))),
+                LlmResponse.text("You have $39,500.00 of TFSA room this year."),
+                LlmResponse.text("As I said, $39,500.00 of TFSA room."));
+        MapleCfoFacade f = app(llm);
+        f.askCfo("How much TFSA room do I have?");
+        AgentResponse second = f.askCfo("Where did that number come from?");
+
+        List<ChatMessage> request = llm.received().get(2);
+        int toolCall = -1;
+        for (int i = 0; i < request.size(); i++) {
+            ChatMessage m = request.get(i);
+            if (m.role() == ChatMessage.Role.ASSISTANT && !m.toolCalls().isEmpty()) {
+                assertEquals("contribution_room", m.toolCalls().get(0).name());
+                assertEquals("TFSA", m.toolCalls().get(0).arguments().get("account").asText());
+                toolCall = i;
+            }
+        }
+        assertTrue(toolCall > 0, "the earlier tool call is replayed");
+        ChatMessage result = request.get(toolCall + 1);
+        assertEquals(ChatMessage.Role.TOOL, result.role());
+        assertEquals(request.get(toolCall).toolCalls().get(0).id(), result.toolCallId());
+        assertTrue(result.content().contains("39,500.00"), "the earlier tool result is in the request");
+        assertEquals("You have $39,500.00 of TFSA room this year.", request.get(toolCall + 2).content());
+        assertEquals("Where did that number come from?", request.get(request.size() - 1).content());
+        assertTrue(second.grounded(), "a figure repeated from an earlier tool result is grounded");
+        assertTrue(systemOf(request).content().contains("Do not retract"));
+    }
+
+    @Test
+    void pendingProposalIdIsInTheNextSystemPrompt() throws Exception {
+        MockLlmClient llm = MockLlmClient.scripted(
+                LlmResponse.tools(List.of(call("t1", "propose_action",
+                        "{\"action\":\"set_budget\",\"category\":\"DINING\",\"amount\":300}"))),
+                LlmResponse.text("I proposed a $300.00 dining budget (A1)."),
+                LlmResponse.text("A1 is waiting for you."));
+        MapleCfoFacade f = app(llm);
+        assertTrue(systemOf(firstRequestOf(f, llm, "Set my dining budget to 300")).content()
+                .contains("Pending proposals: none."));
+        f.askCfo("What is pending?");
+
+        String system = systemOf(llm.received().get(2)).content();
+        assertTrue(system.contains("- A1: Set DINING budget for 2026-11"), system);
+        assertTrue(system.contains("these ids are real"), system);
+        assertTrue(system.contains("`confirm <id>`"), system);
+    }
+
+    private static List<ChatMessage> firstRequestOf(MapleCfoFacade f, MockLlmClient llm, String q) {
+        f.askCfo(q);
+        return llm.received().get(0);
+    }
+
+    @Test
+    void naturalLanguageConfirmationAppliesNothingAndNamesTheCommand() throws Exception {
+        MockLlmClient llm = MockLlmClient.scripted(
+                LlmResponse.tools(List.of(call("t1", "propose_action",
+                        "{\"action\":\"set_budget\",\"category\":\"DINING\",\"amount\":300}"))),
+                LlmResponse.text("I proposed a $300.00 dining budget."),
+                LlmResponse.text("Okay."));
+        MapleCfoFacade f = app(llm);
+        f.askCfo("Set my dining budget to 300");
+        AgentResponse r = f.askCfo("confirm the proposal");
+
+        assertTrue(f.getBudgetStatus(YearMonth.of(2026, 11)).isEmpty(), "the budget is unchanged");
+        assertEquals(List.of("A1"), List.copyOf(f.getPendingActions().keySet()), "A1 is still pending");
+        assertTrue(r.answer().contains("confirm A1"), r.answer());
+        assertTrue(r.answer().contains("dismiss A1"), r.answer());
+    }
+
+    @Test
+    void naturalLanguageConfirmationKeepsAModelAnswerThatAlreadyNamesTheCommand() throws Exception {
+        MockLlmClient llm = MockLlmClient.scripted(
+                LlmResponse.tools(List.of(call("t1", "propose_action",
+                        "{\"action\":\"set_budget\",\"category\":\"DINING\",\"amount\":300}"))),
+                LlmResponse.text("Proposed."),
+                LlmResponse.text("I can't apply it myself. Type `confirm A1` to apply it."));
+        MapleCfoFacade f = app(llm);
+        f.askCfo("Set my dining budget to 300");
+        AgentResponse r = f.askCfo("yes, apply it");
+        assertEquals("I can't apply it myself. Type `confirm A1` to apply it.", r.answer());
+        assertTrue(f.getBudgetStatus(YearMonth.of(2026, 11)).isEmpty());
+    }
+
+    @Test
+    void secondProposalForTheSameBudgetReplacesTheFirst() throws Exception {
+        MockLlmClient llm = MockLlmClient.scripted(
+                LlmResponse.tools(List.of(call("t1", "propose_action",
+                        "{\"action\":\"set_budget\",\"category\":\"DINING\",\"amount\":300}"))),
+                LlmResponse.text("I proposed a $300.00 dining budget."),
+                LlmResponse.tools(List.of(call("t1", "propose_action",
+                        "{\"action\":\"set_budget\",\"category\":\"DINING\",\"amount\":350}"))),
+                LlmResponse.text("I proposed a $350.00 dining budget instead."));
+        MapleCfoFacade f = app(llm);
+        f.askCfo("Set my dining budget to 300");
+        AgentResponse r = f.askCfo("make it $350 instead");
+
+        assertEquals("A2", r.pendingActionId());
+        assertEquals(List.of("A2"), r.pendingActionIds());
+        assertEquals(List.of("A2"), List.copyOf(f.getPendingActions().keySet()), "only one pending change per budget");
+        assertTrue(r.answer().contains("A2 replaces the earlier proposal A1"), r.answer());
+        String toolResult = llm.received().get(3).get(llm.received().get(3).size() - 1).content();
+        assertTrue(toolResult.contains("\"replaces\":\"A1\""), toolResult);
+
+        assertThrows(java.util.NoSuchElementException.class, () -> f.confirmProposedAction("A1"));
+        f.confirmProposedAction("A2");
+        assertEquals("$350.00", f.getBudgetStatus(YearMonth.of(2026, 11)).get(0).budget().limit().toString());
+    }
+
+    @Test
+    void proposalsForDifferentBudgetsStayPending() throws Exception {
+        MockLlmClient llm = MockLlmClient.scripted(
+                LlmResponse.tools(List.of(call("t1", "propose_action",
+                        "{\"action\":\"set_budget\",\"category\":\"DINING\",\"amount\":300}"),
+                        call("t2", "propose_action",
+                        "{\"action\":\"set_budget\",\"category\":\"DINING\",\"amount\":300,\"month\":\"2026-12\"}"),
+                        call("t3", "propose_action",
+                        "{\"action\":\"set_budget\",\"category\":\"TRAVEL\",\"amount\":500}"))),
+                LlmResponse.text("Three proposals."));
+        MapleCfoFacade f = app(llm);
+        AgentResponse r = f.askCfo("budgets please");
+        assertEquals(List.of("A1", "A2", "A3"), r.pendingActionIds());
+        assertEquals(3, f.getPendingActions().size());
+    }
 }

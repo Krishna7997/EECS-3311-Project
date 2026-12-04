@@ -8,6 +8,7 @@ import com.maplecfo.domain.UserProfile;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /** Builds the system prompt and the message list for the agent. */
 public class PromptBuilder {
@@ -22,14 +23,37 @@ public class PromptBuilder {
                    answer must come from a tool result in this conversation. If no tool gives it, say you don't know.
                 2. Use the tools: call every tool you need, then answer. Use several tools for questions that need them.
                 3. You cannot change the user's data. To change a budget, call propose_action; the user must confirm it.
+                   Only the user can apply a proposal, by typing exactly `confirm <id>` (or `dismiss <id>`). A reply like
+                   "yes, apply it" or "confirm the proposal" applies nothing: name the pending id and tell the user to
+                   type `confirm <id>`. Never say a change was applied.
                 4. If a tool returns an error, explain it simply (for example which profile field is missing) and suggest
                    the next step. Do not pretend it worked.
                 5. Give education, not advice: never recommend specific stocks, funds or other investments.
                 6. Be brief: two to five short sentences, plain language, amounts written like $1,234.56.
+                7. Earlier turns of this conversation include the tool calls and tool results behind their figures.
+                   Do not retract, "correct" or apologise for an earlier figure or proposal unless a new tool result
+                   contradicts it; if it does, say which tool result changed.
+                8. A new proposal for the same budget (same category and month) replaces the older pending one;
+                   when propose_action reports "replaces", tell the user the older id is no longer pending.
                 """.formatted(today));
         if (p != null && p.getProvince() != null) {
             sb.append("\nThe user lives in ").append(p.getProvince()).append('.');
         }
+        return sb.toString();
+    }
+
+    /** The system prompt plus the proposals that are waiting for the user (id to description). */
+    public String buildSystemPrompt(UserProfile p, LocalDate today, Map<String, String> pendingActions) {
+        StringBuilder sb = new StringBuilder(buildSystemPrompt(p, today));
+        sb.append("\n\nPending proposals: ");
+        if (pendingActions == null || pendingActions.isEmpty()) {
+            sb.append("none.");
+            return sb.toString();
+        }
+        sb.append("these ids are real; propose_action created them earlier and they are waiting for the user. "
+                + "Nothing has been applied yet. Only the user can apply one by typing `confirm <id>`, or drop it "
+                + "with `dismiss <id>`; you cannot apply them.");
+        pendingActions.forEach((id, what) -> sb.append("\n- ").append(id).append(": ").append(what));
         return sb.toString();
     }
 

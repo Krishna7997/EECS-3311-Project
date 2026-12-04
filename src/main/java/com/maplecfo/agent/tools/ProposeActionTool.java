@@ -47,11 +47,20 @@ public class ProposeActionTool extends AbstractFinanceTool {
         Budget b = new Budget(Category.valueOf(upper(args, "category", "")),
                 month(args, "month", YearMonth.now(clock)), money(args, "amount", null));
         UndoableCommand c = new SetBudgetCommand(budgets, b);
-        String id = store.add(c);
+        // One pending change per budget: a newer proposal for the same category and month replaces the older one.
+        PendingActionStore.Added added = store.add(c, "set_budget:" + b.category() + ":" + b.month());
+        String id = added.id();
         ObjectNode out = obj();
         out.put("action_id", id);
         out.put("description", c.describe());
-        out.put("summary", "Proposed: " + c.describe() + ". It will only be applied if you confirm it (action " + id + ").");
+        String summary = "Proposed: " + c.describe() + ". It will only be applied if the user types: confirm " + id
+                + " (or: dismiss " + id + ").";
+        if (added.replacedId().isPresent()) {
+            String old = added.replacedId().get();
+            out.put("replaces", old);
+            summary += " This replaces the earlier proposal " + old + " for the same budget, which is no longer pending.";
+        }
+        out.put("summary", summary);
         return out;
     }
 }

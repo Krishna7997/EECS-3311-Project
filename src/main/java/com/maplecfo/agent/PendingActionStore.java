@@ -14,23 +14,46 @@ import java.util.concurrent.atomic.AtomicInteger;
  */
 public class PendingActionStore {
 
-    private final Map<String, UndoableCommand> pending = new LinkedHashMap<>();
+    /** The id a new proposal got, and the pending one it replaced (if any). */
+    public record Added(String id, Optional<String> replacedId) {
+    }
+
+    private record Entry(UndoableCommand command, String target) {
+    }
+
+    private final Map<String, Entry> pending = new LinkedHashMap<>();
     private final AtomicInteger next = new AtomicInteger(1);
 
     public synchronized String add(UndoableCommand c) {
+        return add(c, null).id();
+    }
+
+    /**
+     * Adds a proposal. When {@code target} is not null (for example "set_budget:DINING:2026-11") a pending proposal
+     * for the same target is withdrawn, so the user never has two conflicting changes waiting.
+     */
+    public synchronized Added add(UndoableCommand c, String target) {
+        Optional<String> replaced = Optional.empty();
+        if (target != null) {
+            replaced = pending.entrySet().stream()
+                    .filter(e -> target.equals(e.getValue().target()))
+                    .map(Map.Entry::getKey).findFirst();
+            replaced.ifPresent(pending::remove);
+        }
         String id = "A" + next.getAndIncrement();
-        pending.put(id, c);
-        return id;
+        pending.put(id, new Entry(c, target));
+        return new Added(id, replaced);
     }
 
     /** Removes and returns the action, or empty if it was already confirmed or dismissed. */
     public synchronized Optional<UndoableCommand> take(String actionId) {
-        return Optional.ofNullable(pending.remove(actionId == null ? "" : actionId.trim().toUpperCase()));
+        Entry e = pending.remove(actionId == null ? "" : actionId.trim().toUpperCase());
+        return Optional.ofNullable(e).map(Entry::command);
     }
 
     public synchronized Map<String, String> list() {
         Map<String, String> out = new LinkedHashMap<>();
-        pending.forEach((id, c) -> out.put(id, c.describe()));
+        pending.forEach((id, e) -> out.put(id, e.command().describe()));
         return out;
     }
 
