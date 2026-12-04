@@ -2,6 +2,12 @@ package com.maplecfo.agent.llm;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.maplecfo.telemetry.GenAiTracing;
+import com.maplecfo.telemetry.RecordingSpans;
+import io.opentelemetry.api.trace.SpanKind;
+import io.opentelemetry.api.trace.StatusCode;
+import io.opentelemetry.context.Scope;
+import io.opentelemetry.sdk.trace.data.SpanData;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -131,5 +137,69 @@ class ClaudeClientAdapterTest {
                 new ClaudeClientAdapter("k", "m", Optional.empty(), t, 1024).chat(List.of(ChatMessage.user("x")), List.of()));
         assertTrue(e.getMessage().startsWith("Could not reach"));
         assertEquals(2, t.bodies.size());
+    }
+
+    // ------------------------------------------------------------- trace records (KUMA evaluation)
+
+    @Test
+    void recordsAChatSpanWithTheMessagesActuallySentAndReceived() throws Exception {
+        FakeTransport t = new FakeTransport(new HttpTransport.Response(200, TOOL_USE_REPLY));
+        ClaudeClientAdapter c = new ClaudeClientAdapter("sk-ant-secret-key", "claude-haiku-5-5",
+                Optional.of("wrkspc_1"), t, 1024);
+        try (RecordingSpans rec = new RecordingSpans()) {
+            try (Scope ignored = GenAiTracing.activate(rec.tracer())) {
+                c.chat(List.of(ChatMessage.system("You are MapleCFO."), ChatMessage.user("How much TFSA room?")),
+                        List.of(roomTool()));
+            }
+            assertEquals(1, rec.spans().size());
+            SpanData span = rec.spans().get(0);
+            assertEquals("chat claude-haiku-5-5", span.getName());
+            assertEquals(SpanKind.CLIENT, span.getKind());
+            assertEquals(StatusCode.OK, span.getStatus().getStatusCode());
+            assertEquals("chat", span.getAttributes().get(GenAiTracing.OPERATION_NAME));
+            assertEquals("claude-haiku-5-5", span.getAttributes().get(GenAiTracing.REQUEST_MODEL));
+
+            JsonNode in = JSON.readTree(span.getAttributes().get(GenAiTracing.INPUT_MESSAGES));
+            JsonNode sent = JSON.readTree(t.bodies.get(0));
+            assertEquals("system", in.get(0).get("role").asText());
+            assertEquals("You are MapleCFO.", in.get(0).get("content").asText());
+            assertEquals(sent.get("messages").get(0), in.get(1), "the user message exactly as sent");
+            assertEquals(2, in.size());
+
+            JsonNode out = JSON.readTree(span.getAttributes().get(GenAiTracing.OUTPUT_MESSAGES));
+            assertEquals("assistant", out.get(0).get("role").asText());
+            assertEquals(JSON.readTree(TOOL_USE_REPLY).get("content"), out.get(0).get("content"),
+                    "the content blocks exactly as received, tool_use included");
+
+            assertFalse(rec.everything().contains("sk-ant-secret-key"), "the API key never reaches a span");
+            assertFalse(rec.everything().contains("wrkspc_1"), "headers are not recorded");
+        }
+    }
+
+    @Test
+    void everyHttpAttemptIsItsOwnChatSpanAndFailuresAreErrors() {
+        FakeTransport t = new FakeTransport(new HttpTransport.Response(529, "{\"error\":{\"message\":\"Overloaded\"}}"),
+                new HttpTransport.Response(200, FINAL_REPLY));
+        try (RecordingSpans rec = new RecordingSpans()) {
+            try (Scope ignored = GenAiTracing.activate(rec.tracer())) {
+                new ClaudeClientAdapter("k", "m", Optional.empty(), t, 1024).chat(List.of(ChatMessage.user("x")), List.of());
+            }
+            List<SpanData> spans = rec.spans();
+            assertEquals(2, spans.size());
+            assertEquals(StatusCode.ERROR, spans.get(0).getStatus().getStatusCode());
+            assertTrue(spans.get(0).getStatus().getDescription().contains("529"));
+            assertNull(spans.get(0).getAttributes().get(GenAiTracing.OUTPUT_MESSAGES), "no reply, no output");
+            assertEquals(StatusCode.OK, spans.get(1).getStatus().getStatusCode());
+        }
+    }
+
+    @Test
+    void nothingIsRecordedOutsideAnEvaluationInput() {
+        try (RecordingSpans rec = new RecordingSpans()) {
+            new ClaudeClientAdapter("k", "m", Optional.empty(),
+                    new FakeTransport(new HttpTransport.Response(200, FINAL_REPLY)), 1024)
+                    .chat(List.of(ChatMessage.user("x")), List.of());
+            assertTrue(rec.spans().isEmpty());
+        }
     }
 }

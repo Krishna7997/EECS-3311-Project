@@ -4,6 +4,11 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.maplecfo.telemetry.GenAiTracing;
+import io.opentelemetry.api.trace.Span;
+import io.opentelemetry.api.trace.SpanKind;
+import io.opentelemetry.api.trace.StatusCode;
+import io.opentelemetry.context.Scope;
 
 import java.io.IOException;
 import java.net.URI;
@@ -57,7 +62,8 @@ public class ClaudeClientAdapter implements LlmClient {
 
     @Override
     public LlmResponse chat(List<ChatMessage> messages, List<ToolSchema> tools) {
-        String body = buildRequest(messages, tools).toString();
+        ObjectNode request = buildRequest(messages, tools);
+        String body = request.toString();
         Map<String, String> headers = new LinkedHashMap<>();
         headers.put("Authorization", "Bearer " + apiKey);
         headers.put("anthropic-version", API_VERSION);
@@ -67,25 +73,79 @@ public class ClaudeClientAdapter implements LlmClient {
         }
         LlmException last = null;
         for (int attempt = 0; attempt < 2; attempt++) { // one retry on temporary errors (decision D9)
-            try {
+            LlmException failure = null;
+            Span span = startChatSpan(request);
+            try (Scope ignored = span.makeCurrent()) {
                 HttpTransport.Response r = transport.post(MESSAGES_URI, headers, body);
                 requests.incrementAndGet();
                 if (r.status() == 200) {
-                    return parseResponse(r.body());
+                    LlmResponse reply = parseResponse(r.body());
+                    if (span.isRecording()) {
+                        span.setAttribute(GenAiTracing.OUTPUT_MESSAGES, outputMessages(reply));
+                    }
+                    span.setStatus(StatusCode.OK);
+                    return reply;
                 }
-                last = errorFor(r);
+                failure = errorFor(r);
             } catch (IOException e) {
-                last = new LlmException("Could not reach the Claude API: " + e.getMessage(), e, true);
+                failure = new LlmException("Could not reach the Claude API: " + e.getMessage(), e, true);
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
-                throw new LlmException("The request to Claude was interrupted", e, false);
+                failure = new LlmException("The request to Claude was interrupted", e, false);
+                throw failure;
+            } catch (LlmException e) { // a 200 response that could not be read
+                failure = e;
+                throw e;
+            } finally {
+                if (failure != null) {
+                    span.setStatus(StatusCode.ERROR, failure.getMessage());
+                }
+                span.end();
             }
+            last = failure;
             if (!last.isRetryable()) {
                 break;
             }
             sleepBeforeRetry();
         }
         throw last;
+    }
+
+    /**
+     * One span per HTTP request to Claude. Only the request body is recorded (system prompt and messages), never
+     * the headers, so the API key cannot reach a trace.
+     */
+    private Span startChatSpan(ObjectNode request) {
+        Span span = GenAiTracing.tracer().spanBuilder("chat " + model).setSpanKind(SpanKind.CLIENT)
+                .setAttribute(GenAiTracing.OPERATION_NAME, "chat")
+                .setAttribute(GenAiTracing.REQUEST_MODEL, model)
+                .startSpan();
+        if (span.isRecording()) {
+            span.setAttribute(GenAiTracing.INPUT_MESSAGES, inputMessages(request));
+        }
+        return span;
+    }
+
+    /** The request's messages exactly as sent, preceded by the system prompt as a "system" message. */
+    static String inputMessages(ObjectNode request) {
+        ArrayNode list = JSON.createArrayNode();
+        if (request.hasNonNull("system")) {
+            list.addObject().put("role", "system").set("content", request.get("system"));
+        }
+        request.path("messages").forEach(list::add);
+        return list.toString();
+    }
+
+    /** The assistant message as received: Claude's content blocks (text, tool_use, thinking). */
+    static String outputMessages(LlmResponse reply) {
+        ArrayNode list = JSON.createArrayNode();
+        ObjectNode message = list.addObject().put("role", "assistant");
+        try {
+            message.set("content", JSON.readTree(reply.rawAssistantContent()));
+        } catch (IOException | RuntimeException e) {
+            message.put("content", reply.text());
+        }
+        return list.toString();
     }
 
     ObjectNode buildRequest(List<ChatMessage> messages, List<ToolSchema> tools) {
