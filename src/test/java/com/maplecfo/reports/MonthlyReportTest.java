@@ -28,7 +28,7 @@ class MonthlyReportTest {
     @TempDir
     Path dir;
 
-    /** Note: the first fake reply is used by the AI categorizer during import (one unknown merchant). */
+    /** The rules categorize every merchant in the sample file, so the fake replies all go to the narrative. */
     private MapleCfoFacade app(com.maplecfo.agent.llm.LlmClient llm) throws Exception {
         MapleCfoFacade f = AppContext.create(DatabaseManager.forFile(dir.resolve("r.db")), NOV, llm);
         f.importTransactions(Path.of("sample-data/td_chequing_sample.csv"), "chq", "TD bank account");
@@ -48,7 +48,7 @@ class MonthlyReportTest {
 
     @Test
     void aiNarrativeIsUsedWhenItOnlyUsesTheFigures() throws Exception {
-        FakeLlm llm = new FakeLlm("OTHER", "October went fine: you earned $1,890.00 and rent was your biggest cost.");
+        FakeLlm llm = new FakeLlm("October went fine: you earned $1,890.00 and rent was your biggest cost.");
         MonthlyReport r = app(llm).generateMonthlyReport(OCT);
         assertTrue(r.narrativeByAi());
         String sent = llm.received.get(llm.received.size() - 1).get(1).content();
@@ -58,13 +58,13 @@ class MonthlyReportTest {
 
     @Test
     void aiNarrativeWithAnInventedAmountFallsBackToTheTemplate() throws Exception {
-        MonthlyReport r = app(new FakeLlm("OTHER", "You saved $9,999.00 this month!")).generateMonthlyReport(OCT);
+        MonthlyReport r = app(new FakeLlm("You saved $9,999.00 this month!")).generateMonthlyReport(OCT);
         assertFalse(r.narrativeByAi());
     }
 
     @Test
     void modelOutageFallsBackToTheTemplate() throws Exception {
-        MonthlyReport r = app(new FakeLlm("OTHER", new LlmException("busy", true))).generateMonthlyReport(OCT);
+        MonthlyReport r = app(new FakeLlm(new LlmException("busy", true))).generateMonthlyReport(OCT);
         assertFalse(r.narrativeByAi());
         assertFalse(r.narrative().isBlank());
     }
