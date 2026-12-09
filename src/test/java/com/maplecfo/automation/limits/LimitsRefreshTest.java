@@ -4,6 +4,7 @@ import com.maplecfo.domain.Money;
 import com.maplecfo.events.EventBus;
 import com.maplecfo.events.EventType;
 import com.maplecfo.planning.ContributionLimits;
+import com.maplecfo.testutil.TestLimits;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -33,15 +34,14 @@ class LimitsRefreshTest {
 
     @BeforeEach
     void setUp() throws IOException {
-        bundledJson = new String(LimitsRefreshTest.class.getResourceAsStream("/contribution_limits.json").readAllBytes(),
-                StandardCharsets.UTF_8);
+        bundledJson = TestLimits.json(); // fixed copy, not the bot-updated bundled file
     }
 
     private static ContributionLimits parse(String json) throws IOException {
         return ContributionLimits.loadFrom(new ByteArrayInputStream(json.getBytes(StandardCharsets.UTF_8)));
     }
 
-    /** The bundled file plus a 2027 TFSA limit (and optionally other edits). */
+    /** The fixture file plus a 2027 TFSA limit (and optionally other edits). */
     private String with2027(String tfsa2027) {
         return bundledJson.replace("\"2026\": 7000", "\"2026\": 7000, \"2027\": " + tfsa2027)
                 .replace("\"2026\": 33810", "\"2026\": 33810, \"2027\": 34950");
@@ -67,7 +67,7 @@ class LimitsRefreshTest {
     // ------------------------------------------------------------------ refresh
 
     private LimitsService service(LimitsCache cache, RemoteLimitsProvider.Fetcher fetcher, EventBus bus) {
-        LimitsService s = new LimitsService(List.of(cache, new BundledLimitsProvider()));
+        LimitsService s = new LimitsService(List.of(cache, TestLimits.provider()));
         s.configureRefresh(new RemoteLimitsProvider(URI.create("https://example.test/limits.json"), fetcher),
                 cache, bus, nov2026);
         return s;
@@ -98,7 +98,7 @@ class LimitsRefreshTest {
     void recentCheckIsNotRepeated() throws IOException {
         LimitsCache cache = new LimitsCache(dir.resolve("limits_cache.json"));
         int[] calls = {0};
-        LimitsService s = new LimitsService(List.of(cache, new BundledLimitsProvider()));
+        LimitsService s = new LimitsService(List.of(cache, TestLimits.provider()));
         s.configureRefresh(new RemoteLimitsProvider(URI.create("https://example.test"), uri -> {
             calls[0]++;
             return bundledJson;
@@ -130,7 +130,7 @@ class LimitsRefreshTest {
     void anOlderCacheDoesNotHideNewerBundledLimits() throws IOException {
         LimitsCache cache = new LimitsCache(dir.resolve("limits_cache.json"));
         cache.save(bundledJson.replace(", \"2026\": 7000", "").replace(", \"2026\": 33810", ""));
-        LimitsService s = new LimitsService(List.of(cache, new BundledLimitsProvider()));
+        LimitsService s = new LimitsService(List.of(cache, TestLimits.provider()));
         assertEquals("bundled", s.currentSource());
     }
 
@@ -149,6 +149,33 @@ class LimitsRefreshTest {
         assertEquals(Money.of(33810), s.rrsp().get(2026));
         assertEquals(3, s.tfsa().size(), "the notes row is skipped");
         assertTrue(new CraLimitsScraper().parse("<p>page moved</p>").isEmpty());
+    }
+
+    private String craPageTwoTables() throws IOException {
+        return new String(LimitsRefreshTest.class.getResourceAsStream("/cra_limits_page_two_tables.html")
+                .readAllBytes(), StandardCharsets.UTF_8);
+    }
+
+    @Test
+    void scraperReadsTheTwoTableLayout() throws IOException {
+        CraLimitsScraper.Scraped s = new CraLimitsScraper().parse(craPageTwoTables());
+        assertEquals(Money.of(35390), s.rrsp().get(2027));
+        assertEquals(Money.of(36390), s.rrsp().get(2028), "a year listed only in the RRSP table");
+        assertEquals(Money.of(33810), s.rrsp().get(2026));
+        assertEquals(Money.of(7500), s.tfsa().get(2027));
+        assertEquals(List.of(2025, 2026, 2027), List.copyOf(s.tfsa().keySet()), "TFSA only from the TFSA table");
+        assertEquals(List.of(2025, 2026, 2027, 2028), List.copyOf(s.rrsp().keySet()));
+    }
+
+    @Test
+    void jobTakesBothLimitsFromTheTwoTableLayout() throws IOException {
+        Path json = dir.resolve("contribution_limits.json");
+        Files.writeString(json, bundledJson);
+        Clock dec2026 = Clock.fixed(Instant.parse("2026-12-08T15:00:00Z"), ZoneId.of("America/Toronto"));
+        LimitsUpdateJob.Result r = new LimitsUpdateJob(dec2026).run(json, craPageTwoTables());
+        assertEquals(LimitsUpdateJob.UPDATED, r.exitCode(), r.message());
+        assertEquals(List.of("TFSA 2027: new → $7,500.00", "RRSP 2027: new → $35,390.00",
+                "RRSP 2028: new → $36,390.00"), r.changes());
     }
 
     @Test

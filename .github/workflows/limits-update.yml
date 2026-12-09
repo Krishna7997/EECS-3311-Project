@@ -1,6 +1,7 @@
 # F15: weekly check of the CRA contribution limits.
 # Builds MapleCFO, runs the LimitsUpdateJob and, if the limits changed and passed validation,
-# opens a pull request so a person reviews the new numbers before the app downloads them.
+# runs the full test suite on the updated file and only then opens a pull request, so a person
+# reviews the new numbers before the app downloads them. A broken update never becomes a PR.
 name: Contribution limits update
 
 on:
@@ -36,6 +37,9 @@ jobs:
           echo "code=$code" >> "$GITHUB_OUTPUT"
           if [ "$code" = "2" ]; then exit 1; fi
           exit 0
+      - name: Run the tests with the updated limits
+        if: steps.job.outputs.code == '10'
+        run: mvn -B package
       - name: Open a pull request with the new limits
         if: steps.job.outputs.code == '10'
         env:

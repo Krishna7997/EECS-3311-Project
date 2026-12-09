@@ -1,6 +1,5 @@
 package com.maplecfo.planning;
 
-import com.maplecfo.automation.limits.LimitsService;
 import com.maplecfo.domain.AccountType;
 import com.maplecfo.domain.ContributionKind;
 import com.maplecfo.domain.ContributionRecord;
@@ -9,6 +8,7 @@ import com.maplecfo.domain.UserProfile;
 import com.maplecfo.events.EventBus;
 import com.maplecfo.persistence.memory.InMemoryContributionRepository;
 import com.maplecfo.persistence.memory.InMemoryProfileRepository;
+import com.maplecfo.testutil.TestLimits;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -26,7 +26,7 @@ class RegisteredAccountServiceTest {
     void setUp() {
         profiles = new InMemoryProfileRepository();
         contributions = new InMemoryContributionRepository();
-        service = new RegisteredAccountService(LimitsService.bundledOnly(), profiles, contributions, new EventBus());
+        service = new RegisteredAccountService(TestLimits.service(), profiles, contributions, new EventBus());
     }
 
     private void profile(Integer birthYear, Integer residentSince, Long rrspLimit, Integer fhsaOpened) {
@@ -142,7 +142,7 @@ class RegisteredAccountServiceTest {
         EventBus bus = new EventBus();
         java.util.List<com.maplecfo.events.FinanceEvent> seen = new java.util.ArrayList<>();
         bus.subscribe(com.maplecfo.events.EventType.CONTRIBUTION_WARNING, seen::add);
-        RegisteredAccountService s = new RegisteredAccountService(LimitsService.bundledOnly(), profiles, contributions, bus);
+        RegisteredAccountService s = new RegisteredAccountService(TestLimits.service(), profiles, contributions, bus);
         profile(1995, 2026, null, null);
         s.checkContribution(AccountType.TFSA, Money.of(8_000), LocalDate.of(2026, 3, 1));
         assertEquals(1, seen.size());

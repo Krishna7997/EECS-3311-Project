@@ -126,7 +126,21 @@ public final class AppContext {
         return create(db, clock, llm, AppConfig.of(java.util.Map.of()));
     }
 
+    /**
+     * Tests: like {@link #create(DatabaseManager, Clock)} but with the given limits in place of the bundled
+     * contribution_limits.json, so a weekly limits update (F15) cannot change test results.
+     */
+    public static MapleCfoFacade create(DatabaseManager db, Clock clock, BundledLimitsProvider bundledLimits) {
+        AppConfig config = AppConfig.of(java.util.Map.of());
+        return create(db, clock, LlmClientFactory.create(config, DemoRules.forMapleCfo()), config, bundledLimits);
+    }
+
     static MapleCfoFacade create(DatabaseManager db, Clock clock, LlmClient llm, AppConfig config) {
+        return create(db, clock, llm, config, new BundledLimitsProvider());
+    }
+
+    private static MapleCfoFacade create(DatabaseManager db, Clock clock, LlmClient llm, AppConfig config,
+                                         BundledLimitsProvider bundledLimits) {
         EventBus bus = new EventBus();
         AlertService alerts = new AlertService();
         alerts.register(bus);
@@ -150,7 +164,7 @@ public final class AppContext {
 
         ProfileRepository profileRepo = new SqliteProfileRepository(db);
         LimitsCache limitsCache = new LimitsCache(db.dataFolder().resolve("limits_cache.json"));
-        LimitsService limits = new LimitsService(List.of(limitsCache, new BundledLimitsProvider()));
+        LimitsService limits = new LimitsService(List.of(limitsCache, bundledLimits));
         limits.configureRefresh(RemoteLimitsProvider.overHttp(limitsUrl()), limitsCache, bus, clock);
         RegisteredAccountService registered = new RegisteredAccountService(limits, profileRepo,
                 new SqliteContributionRepository(db), bus);

@@ -25,6 +25,17 @@ class LimitsServiceTest {
         assertEquals(Money.of(33_810), limits.rrspDollarLimits().get(2026));
     }
 
+    /**
+     * The real bundled file changes with each weekly limits update, so this only checks that it is a valid
+     * update of the fixed test copy (no fixed latest year): data the bot is allowed to add can never fail it.
+     */
+    @Test
+    void bundledFilePassesTheValidator() {
+        ContributionLimits bundled = LimitsService.bundledOnly().currentLimits();
+        ContributionLimits fixture = com.maplecfo.testutil.TestLimits.service().currentLimits();
+        assertEquals(List.of(), new LimitsValidator().validate(bundled, fixture, 2026));
+    }
+
     @Test
     void fallsBackToTheNextProviderWhenOneFails() {
         LimitsProvider broken = new LimitsProvider() {

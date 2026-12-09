@@ -2,6 +2,7 @@ package com.maplecfo.ui.cli;
 
 import com.maplecfo.app.AppContext;
 import com.maplecfo.persistence.sqlite.DatabaseManager;
+import com.maplecfo.testutil.TestLimits;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -29,7 +30,7 @@ class MoreCliCommandsTest {
     void setUp() {
         MapleCfoCli root = new MapleCfoCli();
         Clock nov = Clock.fixed(Instant.parse("2026-11-04T15:00:00Z"), ZoneId.of("America/Toronto"));
-        root.useFacade(AppContext.create(DatabaseManager.forFile(dir.resolve("cli.db")), nov));
+        root.useFacade(AppContext.create(DatabaseManager.forFile(dir.resolve("cli.db")), nov, TestLimits.provider()));
         cli = MapleCfoCli.newCommandLine(root);
         cli.setOut(new PrintWriter(out, true));
         cli.setErr(new PrintWriter(err, true));

@@ -12,8 +12,9 @@ import java.util.regex.Pattern;
 
 /**
  * F15 bot: reads the CRA "MP, DB, RRSP, DPSP, ALDA, TFSA limits, YMPE and the YAMPE" page and pulls out the
- * RRSP dollar limit and TFSA limit for each year. It finds the columns by their headings, so a reordered
- * table still works; if the headings are not found it returns nothing rather than guessing.
+ * RRSP dollar limit and TFSA limit for each year. It finds the columns by their headings, table by table, so a
+ * reordered table, or limits split over several tables (as on the page since late 2026), still work; if the
+ * headings are not found it returns nothing rather than guessing.
  */
 public class CraLimitsScraper {
 
@@ -26,33 +27,63 @@ public class CraLimitsScraper {
         }
     }
 
+    private static final Pattern TABLE = Pattern.compile("<table[^>]*>(.*?)</table>", Pattern.DOTALL | Pattern.CASE_INSENSITIVE);
     private static final Pattern ROW = Pattern.compile("<tr[^>]*>(.*?)</tr>", Pattern.DOTALL | Pattern.CASE_INSENSITIVE);
     private static final Pattern CELL = Pattern.compile("<t[hd][^>]*>(.*?)</t[hd]>", Pattern.DOTALL | Pattern.CASE_INSENSITIVE);
     private static final Pattern MONEY = Pattern.compile("\\$?\\s*([0-9][0-9,]*(?:\\.[0-9]{2})?)");
 
+    /**
+     * Reads every table on the page on its own, so both layouts work: the older single table with all the
+     * limits, and the newer page with one table for MP/DB/RRSP/DPSP/YMPE/YAMPE and another for TFSA/ALDA.
+     */
     public Scraped parse(String html) {
         Map<Integer, Money> tfsa = new TreeMap<>();
         Map<Integer, Money> rrsp = new TreeMap<>();
+        List<String> tables = new ArrayList<>();
+        Matcher t = TABLE.matcher(html);
+        while (t.find()) {
+            tables.add(t.group(1));
+        }
+        if (tables.isEmpty()) {
+            tables.add(html); // rows without a <table> around them: read them as one table
+        }
+        for (String table : tables) {
+            parseTable(table, tfsa, rrsp);
+        }
+        return new Scraped(tfsa, rrsp);
+    }
+
+    private static void parseTable(String tableHtml, Map<Integer, Money> tfsa, Map<Integer, Money> rrsp) {
         int tfsaCol = -1;
         int rrspCol = -1;
-        Matcher rows = ROW.matcher(html);
+        Matcher rows = ROW.matcher(tableHtml);
         while (rows.find()) {
             List<String> cells = cells(rows.group(1));
             if (cells.isEmpty()) continue;
-            if (tfsaCol < 0 || rrspCol < 0) {
-                for (int i = 0; i < cells.size(); i++) {
-                    String c = cells.get(i).toUpperCase();
-                    if (c.contains("TFSA")) tfsaCol = i;
-                    if (c.contains("RRSP")) rrspCol = i;
-                }
+            Integer year = year(cells.get(0));
+            if (year == null) {
+                // a heading row (or a notes row): look for the columns we need, keep any found earlier
+                int t = column(cells, "TFSA");
+                int r = column(cells, "RRSP");
+                if (t >= 0) tfsaCol = t;
+                if (r >= 0) rrspCol = r;
                 continue;
             }
-            Integer year = year(cells.get(0));
-            if (year == null) continue;
             money(cells, tfsaCol).ifPresent(m -> tfsa.put(year, m));
             money(cells, rrspCol).ifPresent(m -> rrsp.put(year, m));
         }
-        return new Scraped(tfsa, rrsp);
+    }
+
+    /** The column whose heading names the plan, preferring its dollar limit; -1 when there is none. */
+    private static int column(List<String> cells, String plan) {
+        int found = -1;
+        for (int i = 0; i < cells.size(); i++) {
+            String c = cells.get(i).toUpperCase();
+            if (!c.contains(plan)) continue;
+            if (c.contains("DOLLAR")) return i;
+            if (found < 0) found = i;
+        }
+        return found;
     }
 
     private static List<String> cells(String rowHtml) {
