@@ -137,3 +137,21 @@ says it made up A1, or that it has no tool results), without touching the KUMA f
 - `mvn test`: 330 of 330 pass. No jar copied, no Docker changes. I asked it to commit only the code changes.
 
 **My decision:** Accepted. This fixes the false self-correction KUMA found in runs 4 and 8; the retest in `retest.md` shows the before and after.
+
+## Prompt 8: fix the weekly limits bot (F15), 2026-12-08
+
+**Asked:** the scheduled "Contribution limits update" run #5 failed after finding a real CRA change (TFSA 2027 =
+$7,500). Merging its branch broke 7 tests, and the bot missed the new RRSP limits on CRA's two-table page.
+
+**What Claude Code did (summary of its reply):**
+- Tests that depended on the bundled `contribution_limits.json` now use a fixed fixture in `src/test/resources`, so a
+  weekly data update cannot break the build; one test still checks the real file is a valid update.
+- `CraLimitsScraper` reads each table separately and finds columns by heading, so it handles the old single table and
+  the new two-table layout; two new tests use a saved two-table page.
+- The workflow now runs the tests with the updated limits before creating the branch and pull request.
+- Merged the bot's branch and added RRSP 2027 = $35,390 and 2028 = $36,390 (both pass `LimitsValidator`).
+- `mvn test`: 333 pass. Commits `c2c02d8` (code/tests/workflow), `64e76a5` (merge), `08120b7` (data),
+  `bce40a8` (Stage 3 screenshots).
+- It noted that the job still writes the JSON in an expanded layout, so future bot pull requests will reformat it.
+
+**My decision:** Accepted. I also turned on "Allow GitHub Actions to create and approve pull requests" in the repo settings.

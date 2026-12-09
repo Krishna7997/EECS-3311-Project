@@ -220,3 +220,34 @@ self-contained kuma/ folder to the repo, in the main checkout:
 7. Run mvn test, then commit (kuma/, .dockerignore, README changes) with a clear message. Do not push yet.
 Summarise the files and paste the smoke-test output.
 ```
+
+---
+
+## Prompt 8: fix the weekly limits bot (F15) after its first real update
+
+```
+The weekly "Contribution limits update" workflow failed on 2026-12-08 (run #5). Facts I already checked:
+- The bot found a real CRA change, TFSA 2027 = $7,500, and pushed branch limits-update-20261208, but no pull
+  request was created (most likely the repo setting "Allow GitHub Actions to create and approve pull requests"
+  was off; I am turning it on myself in the GitHub settings).
+- If that branch's contribution_limits.json is merged, 7 tests fail (LimitsRefreshTest x5,
+  RegisteredAccountServiceTest.yearWithoutKnownLimitIsUnknown, MoreCliCommandsTest.limitsAndAlerts) because they
+  read the bundled src/main/resources/contribution_limits.json and assume its last year is 2026.
+- The live CRA page now has two tables: one with year, MP, DB, RRSP dollar limit, DPSP, YMPE, YAMPE, and a
+  second with the TFSA dollar limit and ALDA by year. It lists RRSP 2027 = $35,390 and 2028 = $36,390, but the
+  bot only picked up the TFSA value.
+Please, in the main checkout (no worktrees):
+1. Make those tests independent of the bundled data file: give them their own fixed test fixture (a copy of the
+   current file under src/test/resources) so a weekly data update can never break the build.
+2. Make CraLimitsScraper read the RRSP dollar limit and the TFSA limit from either table layout (old single
+   table and the new two tables). Add a test with a small saved HTML fixture in the new two-table layout.
+3. In the workflow, run the tests (mvn -B package without -DskipTests) before opening the pull request, so a
+   broken update never becomes a PR.
+4. Merge origin/limits-update-20261208 into main, then also add RRSP 2027 = 35390 and 2028 = 36390 to
+   contribution_limits.json (keep the file's existing compact formatting), and set updatedAt to today.
+   Check the values pass LimitsValidator.
+5. Run mvn test (all must pass), then commit in two commits: (a) the code, test and workflow changes,
+   (b) the data update. Also commit docs/stage3/screenshots/ and the updated docs/stage3/stage3-report.md/.pdf
+   in a third commit "Stage 3: screenshots of the KUMA evaluation output". Do not push; I will push.
+Summarise the changes and the test result.
+```
