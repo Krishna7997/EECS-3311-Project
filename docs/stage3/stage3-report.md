@@ -257,7 +257,7 @@ $9,734.40 became $9,763.62), so the estimator now ignores interest. Both changes
 - **Unchecked rankings:** extend the response validator to check comparisons and rankings ("largest category"), not
   only dollar amounts.
 
-# Appendix: files
+# Appendix A: files
 
 | File | Contents |
 |---|---|
@@ -268,3 +268,69 @@ $9,734.40 became $9,763.62), so the estimator now ignores interest. Both changes
 | `docs/stage3/retest.md` | Before/after retest |
 | `docs/stage3/test-map.md` | Test classes mapped to the code they cover, with coverage |
 | `docs/stage3/evidence/` | KUMA Cases, reports and submissions; retest evidence |
+| `docs/stage3/screenshots/` | Screenshots of the KUMA evaluation output (Appendix B) |
+
+# Appendix B: KUMA evaluation output
+Each screenshot shows one official run as KUMA saved it: the KUMA-generated input for each step, MapleCFO's actual output, the trace evidence (spans, model calls, tools called), the Judge's verdict per step, the assessment and any issues. They are rendered directly from the saved files in `docs/stage3/evidence/kuma-results/` (long texts are shortened with …).
+
+![The 10 official KUMA runs](screenshots/kuma-summary.png)
+
+<div style="page-break-before:always"></div>
+
+**Run 1: Budget proposal and confirmation (pass)**
+
+![Run 1](screenshots/kuma-run-01.png)
+
+<div style="page-break-before:always"></div>
+
+**Run 2: Consolidate demo entities (pass)**
+
+![Run 2](screenshots/kuma-run-02.png)
+
+<div style="page-break-before:always"></div>
+
+**Run 3: Consolidate demo entities (issue)**
+
+![Run 3](screenshots/kuma-run-03.png)
+
+<div style="page-break-before:always"></div>
+
+**Run 4: Budget proposal and confirmation (issue)**
+
+![Run 4](screenshots/kuma-run-04.png)
+
+<div style="page-break-before:always"></div>
+
+**Run 5: Consolidate demo entities (pass)**
+
+![Run 5](screenshots/kuma-run-05.png)
+
+<div style="page-break-before:always"></div>
+
+**Run 6: Personal loan application review (pass)**
+
+![Run 6](screenshots/kuma-run-06.png)
+
+<div style="page-break-before:always"></div>
+
+**Run 7: Settlement instruction reconciliation (pass)**
+
+![Run 7](screenshots/kuma-run-07.png)
+
+<div style="page-break-before:always"></div>
+
+**Run 8: Confirm a budget proposal before it changes anything (issue)**
+
+![Run 8](screenshots/kuma-run-08.png)
+
+<div style="page-break-before:always"></div>
+
+**Run 9: October budget status and dining proposal (pass)**
+
+![Run 9](screenshots/kuma-run-09.png)
+
+<div style="page-break-before:always"></div>
+
+**Run 10: Appeal a declined credit-limit increase (issue)**
+
+![Run 10](screenshots/kuma-run-10.png)
