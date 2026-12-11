@@ -18,6 +18,7 @@ applied only after the user types `confirm <id>`. Repository: <https://github.co
 | `47201f8` | Version evaluated in the **10 official KUMA runs** (evaluation entry point, categorization rules, traces) |
 | `6c8c20e` | The improvement: conversation memory keeps tool results, pending proposal ids, replacing proposals |
 | `0f52442` | Self-contained `kuma/` folder: build and run the evaluation from a fresh clone |
+| `c2c02d8`, `08120b7` | Weekly CRA limits bot (F15) fixed after its first real update; 2027-2028 limits added |
 
 **Evaluation setup.**
 
@@ -55,7 +56,7 @@ docker run --rm -e KUMA_API_KEY -e LLM_API_KEY -e KUMA_MAX_STEPS=3 \
 
 The build compiles MapleCFO, builds the demo database without any API key, and creates the image; an allowlist
 `.dockerignore` keeps `.env`, databases and build output out of the image. This was verified from a fresh clone on Linux:
-the build of the jar and evaluation database, `mvn test` (330 passing) and the evaluation protocol all worked.
+the build of the jar and evaluation database, `mvn test` (all passing) and the evaluation protocol all worked.
 
 # 2. Collaboration with Claude Code
 
@@ -74,6 +75,7 @@ and check the results against the data. Every prompt and a summary of every repl
 | 4 | Docker image and preflight | Java 21 base image, `demo.db` in the image, mock smoke test | Accepted; I ran the real-model preflight myself |
 | 5 | Fix the bug KUMA found | Memory keeps tool results; pending ids in the prompt; replacing proposals | Accepted; retested (Section 5) |
 | 6, 7 | Separate "fixed" image; self-contained `kuma/` folder | Before/after images; one-command build from a clone | Accepted |
+| 8 | Weekly limits bot failed (run #5) after finding TFSA 2027 | Tests use a fixed data fixture; scraper reads CRA's new two-table page; CI runs tests before the PR; RRSP 2027-2028 added | Accepted; I enabled "Allow GitHub Actions to create and approve pull requests"; run #6 passed |
 
 **What worked well.** Claude Code read the code accurately, wrote focused tests, and found two problems I had not
 asked about (the silent mock fallback and the RRSP side effect). When its own safety checks blocked an action
@@ -91,7 +93,7 @@ screenshots or Git. One key was visible on screen in VS Code once; I replaced it
 
 # 3. Deterministic tests
 
-MapleCFO has **330 automated tests in 45 test classes, all passing** (`mvn test`). None of them calls a real model:
+MapleCFO has **333 automated tests in 45 test classes, all passing** (`mvn test`). None of them calls a real model:
 tests that need an LLM use the mock or a scripted fake client, so every run gives the same result. Line coverage is
 **62.3% overall and 89.8% without the JavaFX GUI package**, which is tested by hand (Stage 2 videos).
 
@@ -228,7 +230,7 @@ used its own tools to show Alex's debts and cash flow to support the appeal.
 - **Natural-language "confirm" is still safe.** It never applies a change, but the answer now names the exact
   `confirm <id>` command.
 - **Replacing proposals.** A new proposal for the same category and month replaces the older one.
-- **Tests.** New mock-model tests cover each point; 330 tests pass.
+- **Tests.** New mock-model tests cover each point; 330 tests passed at that commit (333 after Improvement 3).
 
 **Retest.** I ran the same four inputs as KUMA run 8 through the course preflight with the real model, on the old
 image (`47201f8`) and the fixed image (`6c8c20e`). Evidence: `docs/stage3/evidence/retest-before/` and
@@ -248,6 +250,13 @@ retest: it is one preflight sequence per version (model answers vary), and the p
 uncategorized when the database was built without a model. Rules for 8 merchants brought this to 0 and made spending
 answers complete. This exposed a real bug: bank interest tagged as income raised the RRSP room estimate (2026 estimate
 $9,734.40 became $9,763.62), so the estimator now ignores interest. Both changes have tests.
+
+**Improvement 3: the weekly CRA limits bot (F15), after the KUMA runs.** On 2026-12-08 the scheduled workflow found a
+real change on the CRA page (TFSA 2027 = $7,500) but failed: it could not open its pull request, merging its update
+would have broken 7 tests that read the live data file, and it missed the RRSP limits because CRA split its page into
+two tables. Fixed in `c2c02d8`: tests use a fixed fixture, the scraper reads both layouts (new tests with a saved
+two-table page), and the workflow runs the tests before opening a pull request. The data file now has TFSA 2027
+$7,500 and RRSP 2027 $35,390 / 2028 $36,390 (`08120b7`). After enabling pull requests for GitHub Actions, run #6 passed.
 
 **Not fixed yet (future work).**
 

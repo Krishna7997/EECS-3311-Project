@@ -1,7 +1,7 @@
 # Deterministic tests: test-to-class map
 
 No test calls a real model: tests that need an LLM use the mock or a scripted fake client, and every run gives the same result.
-Run all: `mvn test` (330 test executions in 45 test classes, 0 failures, at commit `0f52442`).
+Run all: `mvn test` (333 test executions in 45 test classes, 0 failures; 330 at commit `0f52442`, before the limits-bot fix added 3). The coverage figures below were measured at `0f52442`.
 Coverage: `mvn org.jacoco:jacoco-maven-plugin:0.8.12:prepare-agent test org.jacoco:jacoco-maven-plugin:0.8.12:report`, then open `target/site/jacoco/index.html`.
 
 | Package | Test classes (test methods) | Line coverage |
